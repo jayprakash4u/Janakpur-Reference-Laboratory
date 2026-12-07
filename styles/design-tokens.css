@@ -1,0 +1,97 @@
+:root {
+  color-scheme: light;
+
+  /* Brand palette */
+  --color-primary-50: #eef6ff;
+  --color-primary-100: #d9ebff;
+  --color-primary-600: #0b67c2;
+  --color-primary-700: #0755a6;
+  --color-primary-800: #064889;
+  --color-primary-900: #063b73;
+
+  --color-accent-50: #fff1f2;
+  --color-accent-100: #ffe0e3;
+  --color-accent-600: #d80d18;
+  --color-accent-700: #bd0913;
+  --color-accent-800: #9f0710;
+
+  /* Neutral palette */
+  --color-white: #ffffff;
+  --color-neutral-50: #f7f9fb;
+  --color-neutral-100: #eef2f6;
+  --color-neutral-200: #dce3ea;
+  --color-neutral-400: #93a1b1;
+  --color-neutral-600: #526173;
+  --color-neutral-800: #26374a;
+  --color-neutral-950: #102033;
+
+  /* Semantic colors */
+  --color-success: #16794b;
+  --color-warning: #a15c00;
+  --color-error: #b42318;
+  --color-info: var(--color-primary-700);
+
+  /* Semantic roles */
+  --color-background: var(--color-white);
+  --color-surface: var(--color-neutral-50);
+  --color-text: var(--color-neutral-950);
+  --color-text-muted: var(--color-neutral-600);
+  --color-border: var(--color-neutral-200);
+  --color-action: var(--color-primary-700);
+  --color-action-hover: var(--color-primary-800);
+  --color-focus: var(--color-primary-600);
+
+  /* Type */
+  --font-sans: "Comic Neue", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shape and elevation */
+  /* Restrained geometry based on the approved reference: clean, near-square corners. */
+  --radius-none: 0;
+  --radius-sm: 0.125rem;
+  --radius-control: 0.25rem;
+  --radius-card: 0.375rem;
+  --radius-panel: 0.5rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(16 32 51 / 6%);
+  --shadow-card: 0 4px 16px rgb(16 32 51 / 8%);
+
+  /* Layout and motion */
+  --content-max: 75rem;
+  --target-min: 2.75rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --duration-fast: 150ms;
+  --duration-normal: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+  }
+}

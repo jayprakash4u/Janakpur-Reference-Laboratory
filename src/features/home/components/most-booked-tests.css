@@ -1,0 +1,41 @@
+.most-booked-tests { padding: 40px 24px 40px; background: var(--white); }
+.most-booked-tests-inner { width: min(100% - 48px, var(--content-max)); margin: 0 auto; }
+
+.section-heading { max-width: 720px; margin-bottom: 32px; }
+.section-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--primary-700); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.section-eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent-600); border-radius: 1px; }
+.section-decor { position: relative; width: 30px; height: 4px; margin-top: 18px; background: linear-gradient(90deg, var(--accent-600) 0%, var(--primary-700) 100%); border-radius: 2px; opacity: 0.85; }
+.section-heading h2 { margin: 0 0 12px 0; color: var(--neutral-950); font-size: clamp(30px, 4vw, 44px); line-height: 1.12; letter-spacing: -.025em; font-weight: 700; }
+.section-lead { margin: 0; color: var(--neutral-600); font-size: 15px; line-height: 1.65; font-weight: 400; }
+
+.booked-tests-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.booked-test-card { display: flex; flex-direction: column; gap: 16px; padding: 26px 22px; background: var(--white); border: 1px solid var(--neutral-200); border-radius: 6px; transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; }
+.booked-test-card:hover { border-color: var(--primary-300); box-shadow: 0 16px 40px rgb(16 32 51 / 6%); transform: translateY(-3px); }
+.booked-test-link { text-decoration: none; color: inherit; display: contents; }
+.booked-test-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.booked-test-icon { width: 44px; height: 44px; display: grid; place-items: center; background: var(--primary-50); border: 1px solid var(--primary-100); border-radius: 6px; color: var(--primary-700); transition: background 200ms ease, color 200ms ease, border-color 200ms ease; }
+.booked-test-card:hover .booked-test-icon { background: var(--primary-700); color: var(--white); border-color: var(--primary-700); }
+.booked-test-icon svg { width: 22px; height: 22px; }
+.booked-test-price { color: var(--primary-700); font-size: 17px; font-weight: 800; white-space: nowrap; }
+.booked-test-name { margin: 0; color: var(--neutral-950); font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.4; transition: color 200ms ease; }
+.booked-test-card:hover .booked-test-name { color: var(--primary-700); }
+.booked-test-turnaround { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.turnaround-label { color: var(--neutral-600); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.turnaround-value { color: var(--neutral-950); font-size: 14px; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .most-booked-tests { padding: 76px 20px 90px; }
+  .booked-tests-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+}
+
+@media (max-width: 560px) {
+  .most-booked-tests { padding: 62px 16px 74px; }
+  .booked-tests-grid { grid-template-columns: 1fr; gap: 16px; }
+  .booked-test-card { padding: 22px 18px; }
+  .booked-test-icon { width: 40px; height: 40px; }
+  .booked-test-icon svg { width: 20px; height: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booked-test-card, .booked-test-icon, .booked-test-name { transition: none; }
+}

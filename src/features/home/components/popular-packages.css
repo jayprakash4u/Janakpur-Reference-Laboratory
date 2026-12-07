@@ -1,0 +1,51 @@
+.popular-packages { padding: 40px 24px 40px; background: var(--neutral-50); }
+.popular-packages-inner { width: min(100% - 48px, var(--content-max)); margin: 0 auto; }
+
+.section-heading { max-width: 720px; margin-bottom: 32px; }
+.section-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--primary-700); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.section-eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent-600); border-radius: 1px; }
+.section-decor { position: relative; width: 30px; height: 4px; margin-top: 18px; background: linear-gradient(90deg, var(--accent-600) 0%, var(--primary-700) 100%); border-radius: 2px; opacity: 0.85; }
+.section-heading h2 { margin: 0 0 12px 0; color: var(--neutral-950); font-size: clamp(30px, 4vw, 44px); line-height: 1.12; letter-spacing: -.025em; font-weight: 700; }
+.section-lead { margin: 0; color: var(--neutral-600); font-size: 15px; line-height: 1.65; font-weight: 400; }
+
+.package-row-wrap { overflow-x: auto; scrollbar-width: none; padding: 16px 0; margin-bottom: 20px; }
+.package-row-wrap::-webkit-scrollbar { display: none; }
+.package-row { display: flex; gap: 24px; }
+.package-card { position: relative; display: flex; flex-direction: column; gap: 18px; min-width: 280px; padding: 32px 28px; background: var(--white); border: 1px solid var(--neutral-200); border-radius: 8px; transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; flex: 0 0 auto; }
+.package-card.featured { border-color: var(--primary-200); box-shadow: 0 20px 52px rgb(11 103 194 / 12%); z-index: 3; }
+.package-card:hover { border-color: var(--primary-300); box-shadow: 0 24px 60px rgb(16 32 51 / 10%); transform: translateY(-2px); }
+.package-badge { position: absolute; top: -8px; left: 28px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; background: var(--accent-600); color: var(--white); border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 4px 12px rgb(216 13 24 / 20%); }
+.package-body { display: flex; flex-direction: column; gap: 14px; }
+.package-pricing { display: flex; align-items: baseline; gap: 4px; }
+.package-currency { color: var(--neutral-600); font-size: 14px; font-weight: 600; }
+.package-price { color: var(--neutral-950); font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.package-period { color: var(--neutral-600); font-size: 13px; font-weight: 500; }
+.package-name { margin: 0; color: var(--neutral-950); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.package-features { display: flex; flex-direction: column; gap: 10px; list-style: none; margin: 0; padding: 0; flex: 1; }
+.package-feature { display: flex; align-items: flex-start; gap: 10px; color: var(--neutral-600); font-size: 13px; line-height: 1.5; }
+.package-feature svg { flex: 0 0 auto; width: 16px; height: 16px; color: var(--primary-700); margin-top: 3px; }
+.package-book { color: var(--white); background: var(--primary-700); border: 1px solid var(--primary-700); border-radius: 6px; padding: 12px 20px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background 160ms ease, border-color 160ms ease; margin-top: auto; }
+.package-book:hover { background: var(--primary-800); border-color: var(--primary-800); }
+
+.package-row-footer { display: flex; justify-content: flex-end; }
+.view-all-packages { color: var(--primary-700); font-size: 13px; font-weight: 700; border-bottom: 2px solid var(--primary-700); padding-bottom: 2px; transition: color 160ms ease, border-color 160ms ease; }
+.view-all-packages:hover { color: var(--primary-800); border-color: var(--primary-800); }
+
+@media (max-width: 900px) {
+  .popular-packages { padding: 76px 20px 108px; }
+  .section-heading { margin-bottom: 48px; }
+  .package-card { min-width: 260px; padding: 26px 22px; }
+  .package-card.featured { transform: translateY(-4px); }
+}
+
+@media (max-width: 560px) {
+  .popular-packages { padding: 62px 16px 94px; }
+  .section-heading h2 { font-size: 32px; }
+  .package-card { min-width: 250px; padding: 24px 20px; }
+  .package-price { font-size: 30px; }
+  .package-badge { left: 22px; top: -10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .package-card, .package-book { transition: none; }
+}
