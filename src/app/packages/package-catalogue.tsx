@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { packages } from "./package-data";
 import styles from "./page.module.css";
+import { useMobileFilterDrawer } from "@/hooks/use-mobile-filter-drawer";
 
 const filters = [
   ["all", "All packages"], ["complete", "Complete health"], ["diabetes", "Diabetes"], ["heart", "Heart health"], ["women", "Women’s health"],
@@ -24,6 +25,7 @@ export function PackageCatalogue() {
   const [filter, setFilter] = useState<Filter>("all");
   const [pageSize, setPageSize] = useState(10);
   const [page, setPage] = useState(1);
+  const filterDrawer = useMobileFilterDrawer();
 
   const visiblePackages = useMemo(() => {
     const search = query.trim().toLowerCase();
@@ -60,19 +62,63 @@ export function PackageCatalogue() {
             entries
           </label>
         </div>
-        <label className={styles.searchField}>
-          <span className="sr-only">Search health packages</span>
-          <SearchIcon />
-          <input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} type="search" placeholder="Search package or included test" />
-          {query && <button type="button" onClick={() => { setQuery(""); setPage(1); }} aria-label="Clear package search">Clear</button>}
-        </label>
+        <div className={styles.searchControls}>
+          <label className={styles.searchField}>
+            <span className="sr-only">Search health packages</span>
+            <SearchIcon />
+            <input value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} type="search" placeholder="Search package or included test" />
+            {query && <button type="button" onClick={() => { setQuery(""); setPage(1); }} aria-label="Clear package search">Clear</button>}
+          </label>
+          <button
+            className={styles.mobileFilterToggle}
+            type="button"
+            aria-label={filter !== "all" ? "Filters, 1 active" : "Filters"}
+            aria-expanded={filterDrawer.isOpen}
+            aria-controls="package-filter-panel"
+            onClick={filterDrawer.open}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M4 7h9m4 0h3M4 17h3m4 0h9" />
+              <circle cx="15" cy="7" r="2" />
+              <circle cx="9" cy="17" r="2" />
+            </svg>
+            {filter !== "all" && <span aria-hidden="true">1</span>}
+          </button>
+        </div>
       </div>
 
       <div className={styles.catalogueLayout}>
-        <aside className={styles.filterPanel} aria-label="Package filters">
-          <div className={styles.filterPanelHeading}><strong>Filters</strong>{filter !== "all" && <button type="button" onClick={() => { setFilter("all"); setPage(1); }}>Clear</button>}</div>
+        {filterDrawer.isOpen && (
+          <button
+            className={styles.filterOverlay}
+            type="button"
+            aria-label="Close package filters"
+            onClick={filterDrawer.close}
+          />
+        )}
+        <aside
+          id="package-filter-panel"
+          className={`${styles.filterPanel} ${filterDrawer.isOpen ? styles.filterPanelOpen : ""}`}
+          aria-label="Package filters"
+          role={filterDrawer.isOpen ? "dialog" : undefined}
+          aria-modal={filterDrawer.isOpen ? true : undefined}
+        >
+          <div className={styles.filterPanelHeading}>
+            <strong>Filters</strong>
+            <button
+              className={styles.filterClose}
+              type="button"
+              aria-label="Close package filters"
+              onClick={filterDrawer.close}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+            {filter !== "all" && <button type="button" onClick={() => { setFilter("all"); setPage(1); }}>Clear</button>}
+          </div>
           <div className={styles.filterGroup}>
-            {filters.map(([value, label]) => <button key={value} type="button" onClick={() => { setFilter(value); setPage(1); }} aria-pressed={filter === value}><span aria-hidden="true" />{label}</button>)}
+            {filters.map(([value, label]) => <button key={value} type="button" onClick={() => { setFilter(value); setPage(1); filterDrawer.close(); }} aria-pressed={filter === value}><span aria-hidden="true" />{label}</button>)}
           </div>
         </aside>
 

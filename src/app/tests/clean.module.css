@@ -16,3 +16,24 @@
 .testGrid>.testCard .cardFooter svg{width:16px;height:16px;flex:0 0 auto;color:#0755a6;stroke-width:1.7}
 .testGrid>.testCard .cardFooter>a:hover,.testGrid>.testCard .cardFooter>button:hover{color:#0755a6;background:#f3f8fc}
 .testGrid>.testCard .cardFooter>a:focus-visible,.testGrid>.testCard .cardFooter>button:focus-visible{outline:2px solid #9fcfff;outline-offset:1px}
+@media(max-width:650px){
+  .testGrid{gap:12px}
+  .testGrid>.testCard{min-height:0;padding:16px 15px 0;border:1px solid #e3e9ee;border-radius:7px;box-shadow:0 3px 12px rgb(16 32 51/4%)}
+  .cardHeading{margin-right:-15px}
+  .testGrid .testCard h3{margin-left:-15px;padding:6px 9px 6px 15px;font-size:13px}
+  .turnaround{margin:8px 0 12px;font-size:11px}
+  .sampleDetails{flex-wrap:wrap;justify-content:flex-start;gap:9px 16px;margin-bottom:8px}
+  .sampleType,.gender{gap:5px;font-size:10px}
+  .testGrid>.testCard>.price{margin-right:-15px;margin-bottom:9px;padding:6px 15px 6px 9px;font-size:14px}
+  .testGrid>.testCard>.cardFooter{margin:0 -15px}
+  .cardFooter{padding:7px 4px}
+  .testGrid>.testCard .cardFooter>a,.testGrid>.testCard .cardFooter>button{min-height:42px;gap:6px;padding:0 5px;font-size:10px}
+  .testGrid>.testCard .cardFooter svg{width:15px;height:15px}
+}
+.searchControls{width:min(460px,100%);display:flex;align-items:center;gap:8px}
+.searchControls .search{width:100%;min-width:0;flex:1}
+.searchControls .search label{width:100%;min-width:0}
+.searchControls .mobileFilterToggle{position:relative;width:46px;min-height:44px;display:grid;flex:0 0 46px;place-items:center;gap:0;padding:0;border-radius:5px;box-shadow:none}
+.searchControls .mobileFilterToggle svg{width:20px;height:20px}
+.searchControls .mobileFilterToggle span{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;display:grid;place-items:center;margin:0;padding:0 4px;color:#fff;background:#d80d18;border:2px solid #f6f8fb;border-radius:99px;font-size:9px;line-height:1}
+@media(max-width:650px){.searchControls{width:100%}}

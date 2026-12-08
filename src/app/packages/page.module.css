@@ -38,6 +38,45 @@
 /* JRL signature details */
 .card,.featured{position:relative}.card::before{content:"";position:absolute;top:0;left:50%;width:54px;height:3px;transform:translateX(-50%);background:linear-gradient(90deg,#d80d18 0 34%,#0755a6 34% 100%);border-radius:0 0 3px 3px}.packageHeading .price{gap:7px}.packageHeading .price small{padding:3px 5px;color:#0755a6;background:#eef6ff;border-radius:3px;font-size:9px;letter-spacing:.08em}.packageHeading .price strong{font-size:32px}.packageHeading h3{margin-bottom:7px}.packageEyebrow{display:block;color:#758393;font-size:8px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.card ul{margin-inline:18px}.card li{margin-bottom:2px;padding-inline:10px;border-radius:3px}.card li:nth-child(odd){background:#eef6ff}.card li:nth-child(even){background:#f8fafc}.card li>span{color:#d80d18}.cardFooter{padding-inline:18px}
 @media(max-width:650px){.packageHeading .price strong{font-size:29px}.card ul{margin-inline:14px}.cardFooter{padding-inline:14px}}
+.mobileFilterToggle,.filterOverlay,.filterClose{display:none}
+@media(max-width:900px){
+  .catalogueLayout{grid-template-columns:minmax(0,1fr);gap:16px}
+  .mobileFilterToggle{min-height:48px;display:flex;grid-column:1;align-items:center;gap:10px;padding:0 15px;color:#16385e;background:#fff;border:1px solid #dce5ed;border-radius:6px;box-shadow:0 3px 12px rgb(16 32 51/5%);font:inherit;font-size:13px;font-weight:700;text-align:left}
+  .mobileFilterToggle svg{width:19px;height:19px;color:#0755a6;stroke-width:1.8}
+  .mobileFilterToggle span{margin-left:auto;padding:4px 8px;color:#0755a6;background:#eef6ff;border-radius:99px;font-size:10px}
+  .filterOverlay{position:fixed;z-index:1000;inset:0;display:block;width:100%;height:100%;background:rgb(8 22 37/48%);border:0}
+  .catalogueLayout .filterPanel{position:fixed;z-index:1001;inset:0 auto 0 0;width:min(88vw,360px);max-height:100dvh;padding:23px 18px;background:#fff;border-radius:0 12px 12px 0;box-shadow:12px 0 36px rgb(16 32 51/16%);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-105%);visibility:hidden;transition:transform 220ms ease,visibility 220ms}
+  .catalogueLayout .filterPanelOpen{transform:translateX(0);visibility:visible}
+  .filterPanelHeading{min-height:34px;align-items:center;padding-bottom:15px}
+  .filterPanelHeading strong{color:#102033;font-size:16px}
+  .filterClose{width:34px;height:34px;display:grid;place-items:center;margin-left:auto;color:#526173;background:#f4f7fa;border:0;border-radius:50%;cursor:pointer}
+  .filterClose svg{width:18px;height:18px;stroke-width:1.8}
+  .filterPanelHeading button:not(.filterClose){margin-left:14px}
+  .filterGroup{display:grid;gap:4px;margin-top:12px;overflow:visible}
+  .filterGroup button{min-height:44px;flex:none;padding:0 8px;border:0;font-size:14px;white-space:normal}
+  .filterGroup button>span{display:block}
+}
+@media(max-width:650px){
+  .catalogueLayout{gap:14px}
+  .card,.featured{min-height:0}
+  .packageHeading{padding:24px 18px 18px}
+  .packageHeading .price{margin-bottom:11px}
+  .packageHeading .price small{font-size:9px}
+  .packageHeading .price strong{font-size:27px}
+  .packageHeading h3{font-size:19px;line-height:1.3}
+  .card ul{flex:none;gap:7px;margin:0 14px 18px;padding:0}
+  .card li{min-height:36px;padding:7px 9px;font-size:11px}
+  .cardFooter{padding:0 14px}
+  .bookButton,.featured .bookButton{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){.catalogueLayout .filterPanel{transition:none}}
+.searchControls{display:flex;width:100%;min-width:0;align-items:center;gap:8px}
+.searchControls .searchField{width:auto;min-width:0;flex:1}
+.mobileFilterToggle{position:relative;width:46px;min-height:44px;display:none;flex:0 0 46px;place-items:center;gap:0;padding:0;border-radius:5px;box-shadow:none}
+.mobileFilterToggle svg{width:20px;height:20px}
+.mobileFilterToggle span{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;display:grid;place-items:center;margin:0;padding:0 4px;color:#fff;background:#d80d18;border:2px solid #f6f8fb;border-radius:99px;font-size:9px;line-height:1}
+@media(max-width:900px){.searchControls .mobileFilterToggle{display:grid}}
+@media(max-width:560px){.searchControls{width:100%}.searchControls .searchField{width:auto}}
 
 .finder{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);align-items:center;gap:18px;margin-bottom:18px;padding:14px;background:#fff;border-radius:7px;box-shadow:0 5px 16px rgb(16 32 51/6%)}.searchField{height:46px;display:flex;align-items:center;gap:10px;padding:0 13px;background:#f7f9fb;border:1px solid #dce5ed;border-radius:5px}.searchField:focus-within{background:#fff;border-color:#0755a6;box-shadow:0 0 0 3px rgb(7 85 166/9%)}.searchField svg{width:19px;height:19px;flex:0 0 auto;color:#0755a6}.searchField input{min-width:0;flex:1;height:100%;color:#102033;background:transparent;border:0;outline:0;font:inherit;font-size:12px}.searchField input::placeholder{color:#8492a1}.searchField button{padding:5px;color:#0755a6;background:transparent;border:0;cursor:pointer;font-size:10px;font-weight:800}.filterGroup{display:flex;align-items:center;justify-content:flex-end;gap:5px;overflow-x:auto;scrollbar-width:none}.filterGroup::-webkit-scrollbar{display:none}.filterGroup button{min-height:34px;flex:0 0 auto;padding:0 11px;color:#526173;background:transparent;border:1px solid transparent;border-radius:4px;cursor:pointer;font-size:10px;font-weight:750;white-space:nowrap}.filterGroup button:hover{color:#0755a6;background:#eef6ff}.filterGroup button[aria-pressed="true"]{color:#fff;background:#0755a6;border-color:#0755a6}.resultLine{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;color:#8492a1;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.emptyState{padding:64px 20px;text-align:center;background:#fff;border-radius:7px}.emptyState strong{color:#102033;font-size:20px}.emptyState p{margin:8px 0 18px;color:#68788a;font-size:12px}.emptyState button{min-height:40px;padding:0 15px;color:#fff;background:#0755a6;border:0;border-radius:4px;cursor:pointer;font:inherit;font-size:11px;font-weight:800}
 @media(max-width:900px){.finder{grid-template-columns:1fr}.filterGroup{justify-content:flex-start}}@media(max-width:560px){.finder{padding:10px}.searchField{height:44px}.filterGroup button{padding-inline:9px}}

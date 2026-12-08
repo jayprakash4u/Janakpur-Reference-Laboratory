@@ -21,20 +21,87 @@
   color: #fff;
 }
 
-.patient-testimonial-grid {
+.patient-testimonial-carousel {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 22px;
+  gap: 16px;
+}
+
+.patient-testimonial-stage {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 760px) 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
 }
 
 .patient-testimonial-card {
   display: flex;
+  grid-column: 2;
+  width: 100%;
   min-width: 0;
   min-height: 276px;
   flex-direction: column;
   background: #fff;
   box-shadow: 0 8px 26px rgb(16 32 51 / 10%);
+}
+
+.patient-testimonial-arrow {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #0755a6;
+  background: #fff;
+  border: 1px solid #dce5ed;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.patient-testimonial-arrow:first-child {
+  grid-column: 1;
+}
+
+.patient-testimonial-arrow:last-child {
+  grid-column: 3;
+}
+
+.patient-testimonial-arrow:hover {
+  color: #fff;
+  background: #0755a6;
+}
+
+.patient-testimonial-arrow:focus-visible,
+.patient-testimonial-dots button:focus-visible {
+  outline: 2px solid #d80d18;
+  outline-offset: 2px;
+}
+
+.patient-testimonial-arrow span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.patient-testimonial-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.patient-testimonial-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  background: #9aa8b7;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: width 160ms ease, background 160ms ease;
+}
+
+.patient-testimonial-dots button.is-active {
+  width: 22px;
+  background: #0755a6;
 }
 
 .patient-testimonial-label {
@@ -99,10 +166,6 @@
   .patient-testimonials {
     padding: 52px 20px 62px;
   }
-
-  .patient-testimonial-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 600px) {
@@ -118,8 +181,20 @@
     font-size: 30px;
   }
 
-  .patient-testimonial-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+  .patient-testimonial-stage {
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    gap: 8px;
+  }
+
+  .patient-testimonial-arrow {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patient-testimonial-arrow,
+  .patient-testimonial-dots button {
+    transition: none;
   }
 }

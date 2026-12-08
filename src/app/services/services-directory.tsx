@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { tests } from "../tests/test-data";
 import styles from "./page.module.css";
+import { useMobileFilterDrawer } from "@/hooks/use-mobile-filter-drawer";
 
 type ServiceCategory = "laboratory" | "collection" | "packages" | "reports";
 
@@ -108,6 +109,7 @@ export function ServicesDirectory() {
   const [activeFilter, setActiveFilter] = useState<"all" | ServiceCategory>("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(6);
+  const filterDrawer = useMobileFilterDrawer();
 
   const filteredServices = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -145,28 +147,69 @@ export function ServicesDirectory() {
             </select>
             entries
           </label>
-          <label className={styles.searchField}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              <circle cx="10.8" cy="10.8" r="6.8" />
-              <path d="m16 16 4.5 4.5" />
-            </svg>
-            <span className="sr-only">Search services</span>
-            <input
-              type="search"
-              placeholder="Search services..."
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setCurrentPage(1);
-              }}
-            />
-          </label>
+          <div className={styles.searchControls}>
+            <label className={styles.searchField}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <circle cx="10.8" cy="10.8" r="6.8" />
+                <path d="m16 16 4.5 4.5" />
+              </svg>
+              <span className="sr-only">Search services</span>
+              <input
+                type="search"
+                placeholder="Search services..."
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setCurrentPage(1);
+                }}
+              />
+            </label>
+            <button
+              className={styles.mobileFilterToggle}
+              type="button"
+              aria-label={activeFilter !== "all" ? "Filters, 1 active" : "Filters"}
+              aria-expanded={filterDrawer.isOpen}
+              aria-controls="service-filter-panel"
+              onClick={filterDrawer.open}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M4 7h9m4 0h3M4 17h3m4 0h9" />
+                <circle cx="15" cy="7" r="2" />
+                <circle cx="9" cy="17" r="2" />
+              </svg>
+              {activeFilter !== "all" && <span aria-hidden="true">1</span>}
+            </button>
+          </div>
         </div>
 
         <div className={styles.catalogueLayout}>
-          <aside className={styles.filterPanel} aria-label="Service filters">
+          {filterDrawer.isOpen && (
+            <button
+              className={styles.filterOverlay}
+              type="button"
+              aria-label="Close service filters"
+              onClick={filterDrawer.close}
+            />
+          )}
+          <aside
+            id="service-filter-panel"
+            className={`${styles.filterPanel} ${filterDrawer.isOpen ? styles.filterPanelOpen : ""}`}
+            aria-label="Service filters"
+            role={filterDrawer.isOpen ? "dialog" : undefined}
+            aria-modal={filterDrawer.isOpen ? true : undefined}
+          >
             <div className={styles.filterPanelHeading}>
               <strong>Filters</strong>
+              <button
+                className={styles.filterClose}
+                type="button"
+                aria-label="Close service filters"
+                onClick={filterDrawer.close}
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              </button>
               {activeFilter !== "all" && (
                 <button
                   type="button"
@@ -189,6 +232,7 @@ export function ServicesDirectory() {
                   onClick={() => {
                     setActiveFilter(filter.id);
                     setCurrentPage(1);
+                    filterDrawer.close();
                   }}
                 >
                   <span aria-hidden="true" />

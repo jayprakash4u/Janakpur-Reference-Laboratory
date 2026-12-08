@@ -27,6 +27,10 @@
   gap: 16px;
 }
 
+.lifestyle-screening-arrow {
+  display: none;
+}
+
 .lifestyle-screening-card {
   display: flex;
   min-width: 0;
@@ -111,22 +115,66 @@
   }
 
   .lifestyle-screening-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .lifestyle-screening-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lifestyle-screening-carousel {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .lifestyle-screening-arrow {
+    display: grid;
+    width: 34px;
+    min-height: 40px;
+    flex: 0 0 34px;
+    align-self: center;
+    place-items: center;
+    padding: 0;
+    color: #0755a6;
+    background: #fff;
+    border: 1px solid #dce5ed;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgb(16 32 51 / 6%);
+  }
+
+  .lifestyle-screening-arrow svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 2;
+  }
+
+  .lifestyle-screening-arrow:focus-visible {
+    outline: 2px solid #d80d18;
+    outline-offset: 2px;
   }
 
   .lifestyle-screening-card {
-    min-height: 198px;
-    padding: 14px 10px;
+    min-height: 190px;
+    flex: 0 0 calc((100% - 10px) / 2);
+    padding: 12px 8px;
+    scroll-snap-align: start;
   }
 
   .lifestyle-screening-illustration {
-    height: 104px;
-    flex-basis: 104px;
+    height: 92px;
+    flex-basis: 92px;
   }
 
   .lifestyle-screening-illustration img {
-    height: 104px;
+    height: 92px;
   }
 
   .lifestyle-screening-card-title {
@@ -140,8 +188,17 @@
 }
 
 @media (max-width: 360px) {
-  .lifestyle-screening-grid {
-    grid-template-columns: 1fr;
+  .lifestyle-screening-arrow {
+    width: 30px;
+    flex-basis: 30px;
+  }
+
+  .lifestyle-screening-carousel {
+    gap: 6px;
+  }
+
+  .lifestyle-screening-card {
+    flex-basis: calc((100% - 8px) / 2);
   }
 }
 

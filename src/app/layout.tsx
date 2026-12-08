@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@/app/globals.css";
 import "@/features/home/components/diagnostic-hero.css";
 import "@/features/home/components/popular-packages.css";
@@ -12,6 +12,11 @@ export const metadata: Metadata = {
     template: "%s | Janaki Reference Laboratory",
   },
   description: "ISO-certified diagnostic center in Janakpur, Nepal.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children, modal }: Readonly<{ children: React.ReactNode; modal: React.ReactNode }>) {

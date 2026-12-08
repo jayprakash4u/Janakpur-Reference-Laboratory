@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useMobileFilterDrawer } from "@/hooks/use-mobile-filter-drawer";
 import { tests } from "./test-data";
 import styles from "./page.module.css";
 import clean from "./clean.module.css";
@@ -23,6 +24,7 @@ export function TestCatalogue() {
   const [f, setF] = useState<Filter>("all");
   const [pageSize, setPageSize] = useState(10);
   const [page, setPage] = useState(1);
+  const filterDrawer = useMobileFilterDrawer();
 
   const visible = useMemo(
     () =>
@@ -59,40 +61,81 @@ export function TestCatalogue() {
             entries
           </label>
         </div>
-        <div className={`${styles.search} ${clean.search}`}>
-          <label>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-4-4" />
-            </svg>
-            <input
-              type="search"
-              value={q}
-              onChange={(e) => {
-                setQ(e.target.value);
-                setPage(1);
-              }}
-              placeholder="Search tests"
-            />
-            {q && (
-              <button
-                onClick={() => {
-                  setQ("");
+        <div className={clean.searchControls}>
+          <div className={`${styles.search} ${clean.search}`}>
+            <label>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" />
+              </svg>
+              <input
+                type="search"
+                value={q}
+                onChange={(e) => {
+                  setQ(e.target.value);
                   setPage(1);
                 }}
-                type="button"
-              >
-                Clear
-              </button>
-            )}
-          </label>
+                placeholder="Search tests"
+              />
+              {q && (
+                <button
+                  onClick={() => {
+                    setQ("");
+                    setPage(1);
+                  }}
+                  type="button"
+                >
+                  Clear
+                </button>
+              )}
+            </label>
+          </div>
+          <button
+            className={`${styles.mobileFilterToggle} ${clean.mobileFilterToggle}`}
+            type="button"
+            aria-label={f !== "all" ? "Filters, 1 active" : "Filters"}
+            aria-expanded={filterDrawer.isOpen}
+            aria-controls="test-filter-panel"
+            onClick={filterDrawer.open}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M4 7h9m4 0h3M4 17h3m4 0h9" />
+              <circle cx="15" cy="7" r="2" />
+              <circle cx="9" cy="17" r="2" />
+            </svg>
+            {f !== "all" && <span aria-hidden="true">1</span>}
+          </button>
         </div>
       </div>
 
       <div className={`${styles.layout} ${clean.layout}`}>
-        <aside>
+        {filterDrawer.isOpen && (
+          <button
+            className={styles.filterOverlay}
+            type="button"
+            aria-label="Close test filters"
+            onClick={filterDrawer.close}
+          />
+        )}
+        <aside
+          id="test-filter-panel"
+          className={`${styles.filterPanel} ${filterDrawer.isOpen ? styles.filterPanelOpen : ""}`}
+          role={filterDrawer.isOpen ? "dialog" : undefined}
+          aria-modal={filterDrawer.isOpen ? true : undefined}
+          aria-label="Test filters"
+        >
           <div className={styles.filterHead}>
             <strong>Filters</strong>
+            <button
+              className={styles.filterClose}
+              type="button"
+              aria-label="Close test filters"
+              onClick={filterDrawer.close}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
             {f !== "all" && (
               <button
                 onClick={() => {
@@ -112,6 +155,7 @@ export function TestCatalogue() {
                 onClick={() => {
                   setF(v);
                   setPage(1);
+                  filterDrawer.close();
                 }}
                 aria-pressed={f === v}
                 type="button"

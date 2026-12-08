@@ -392,6 +392,17 @@
 
   .hero-main {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "visual"
+      "copy";
+  }
+
+  .hero-visual {
+    grid-area: visual;
+  }
+
+  .hero-copy {
+    grid-area: copy;
   }
 
   .hero-copy {
