@@ -25,7 +25,7 @@ const slides = [
     description: "Reliable diagnostic services, home sample collection and secure report access from Janaki Reference Laboratory in Janakpur.",
     image: "/images/jrl-hero-lab.png",
     alt: "Modern diagnostic laboratory equipment and careful blood sample handling",
-    primary: { label: "Book a test", href: "/appointments", icon: "calendar" },
+    primary: { label: "Book a test", href: "/tests", icon: "calendar" },
     secondary: { label: "Request home collection", href: "/home-collection", icon: "home" },
     cardEyebrow: "Accredited diagnostic care",
     cardTitle: "Precision at every step",
@@ -98,7 +98,6 @@ export function DiagnosticHero() {
               <Link href={slide.primary.href} className="hero-button hero-button-primary"><HeroIcon name={slide.primary.icon} />{slide.primary.label}</Link>
               <Link href={slide.secondary.href} className="hero-button hero-button-secondary"><HeroIcon name={slide.secondary.icon} />{slide.secondary.label}</Link>
             </div>
-            <div className="hero-contact-line"><span>Open daily · 7:00 AM–6:30 PM</span><a href="tel:+97741523450">041-523450</a></div>
           </div>
           <div className="hero-carousel-controls" aria-label="Carousel controls">
             <div className="hero-dots" role="tablist" aria-label="Choose a slide">

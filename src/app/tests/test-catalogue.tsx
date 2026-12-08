@@ -1,0 +1,220 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { tests } from "./test-data";
+import styles from "./page.module.css";
+import clean from "./clean.module.css";
+
+const filters = [
+  ["all", "All tests"],
+  ["blood", "Blood health"],
+  ["diabetes", "Diabetes"],
+  ["thyroid", "Thyroid"],
+  ["heart", "Heart health"],
+  ["organ", "Organ function"],
+  ["vitamin", "Vitamins"],
+] as const;
+
+type Filter = (typeof filters)[number][0];
+
+export function TestCatalogue() {
+  const [q, setQ] = useState("");
+  const [f, setF] = useState<Filter>("all");
+  const [pageSize, setPageSize] = useState(10);
+  const [page, setPage] = useState(1);
+
+  const visible = useMemo(
+    () =>
+      tests.filter(
+        (t) =>
+          (f === "all" || t.category === f) &&
+          `${t.name} ${t.code}`.toLowerCase().includes(q.trim().toLowerCase()),
+      ),
+    [q, f],
+  );
+
+  const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const paginated = visible.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  return (
+    <>
+      <div className={clean.catalogueToolbar}>
+        <div className={clean.entriesToolbar}>
+          <label>
+            Show
+            <select
+              value={pageSize}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+                setPage(1);
+              }}
+            >
+              <option value={10}>10</option>
+              <option value={25}>25</option>
+              <option value={50}>50</option>
+              <option value={100}>100</option>
+            </select>
+            entries
+          </label>
+        </div>
+        <div className={`${styles.search} ${clean.search}`}>
+          <label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setPage(1);
+              }}
+              placeholder="Search tests"
+            />
+            {q && (
+              <button
+                onClick={() => {
+                  setQ("");
+                  setPage(1);
+                }}
+                type="button"
+              >
+                Clear
+              </button>
+            )}
+          </label>
+        </div>
+      </div>
+
+      <div className={`${styles.layout} ${clean.layout}`}>
+        <aside>
+          <div className={styles.filterHead}>
+            <strong>Filters</strong>
+            {f !== "all" && (
+              <button
+                onClick={() => {
+                  setF("all");
+                  setPage(1);
+                }}
+                type="button"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+          <div className={`${styles.filters} ${clean.filters}`}>
+            {filters.map(([v, l]) => (
+              <button
+                key={v}
+                onClick={() => {
+                  setF(v);
+                  setPage(1);
+                }}
+                aria-pressed={f === v}
+                type="button"
+              >
+                <i />
+                {l}
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        <div className={styles.results}>
+          {paginated.length ? (
+            <div className={`${styles.list} ${clean.testGrid}`}>
+              {paginated.map((t) => (
+                <article className={clean.testCard} key={t.code}>
+                  <div className={clean.cardHeading}>
+                    <h3>{t.name}</h3>
+                  </div>
+                  <p className={clean.turnaround}>Reports in <strong>{t.time}</strong></p>
+                  <div className={clean.sampleDetails}>
+                    <div className={clean.sampleType}>
+                      <span>Sample type</span>
+                      <strong>{t.sampleType}</strong>
+                    </div>
+                    <div className={clean.gender}>
+                      <span>Gender</span>
+                      <strong>{t.gender}</strong>
+                    </div>
+                  </div>
+                  <div className={clean.testDetails}>
+                    <div className={clean.parameters}>
+                      <small>Test</small>
+                      <span>{t.code}</span>
+                    </div>
+                  </div>
+                  <div className={clean.price}>Rs. {t.price}</div>
+                  <div className={clean.cardFooter}>
+                    <Link href={`/home-collection?test=${t.code.toLowerCase()}`}>
+                      <span>Book test</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </Link>
+                    <button type="button">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
+                        <circle cx="10" cy="20" r="1" />
+                        <circle cx="18" cy="20" r="1" />
+                      </svg>
+                      <span>Add to cart</span>
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className={styles.empty}>
+              <strong>No tests found</strong>
+              <button
+                onClick={() => {
+                  setQ("");
+                  setF("all");
+                  setPage(1);
+                }}
+                type="button"
+              >
+                Show all tests
+              </button>
+            </div>
+          )}
+
+          {visible.length > 0 && (
+            <nav className={clean.pagination} aria-label="Test catalogue pages">
+              <button
+                type="button"
+                disabled={currentPage === 1}
+                onClick={() => setPage(currentPage - 1)}
+              >
+                Prev
+              </button>
+              {Array.from({ length: pageCount }, (_, i) => i + 1).map((number) => (
+                <button
+                  type="button"
+                  key={number}
+                  className={number === currentPage ? clean.activePage : undefined}
+                  aria-current={number === currentPage ? "page" : undefined}
+                  onClick={() => setPage(number)}
+                >
+                  {number}
+                </button>
+              ))}
+              <button
+                type="button"
+                disabled={currentPage === pageCount}
+                onClick={() => setPage(currentPage + 1)}
+              >
+                Next
+              </button>
+            </nav>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}

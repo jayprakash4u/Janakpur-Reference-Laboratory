@@ -1,116 +1,116 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
+import { packages } from "@/app/packages/package-data";
 
-type FeatureIconName = "clock" | "file" | "home" | "phone" | "check";
-
-function FeatureIcon({ name }: { name: FeatureIconName }) {
-  const paths = {
-    clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
-    file: <><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v5h5M10 13h5M10 17h5" /></>,
-    home: <><path d="m3 11 9-7 9 7" /><path d="M5.5 10v10h13V10M9 20v-6h6v6" /></>,
-    phone: <path d="M7.1 3.5 9.2 8 6.8 9.4c1.4 3 3.8 5.4 6.8 6.8l1.4-2.4 4.5 2.1v2.2c0 1-.8 1.9-1.9 1.9C10.1 20 4 13.9 4 6.4c0-1 .8-1.9 1.9-1.9h1.2Z" />,
-    check: <polyline points="20 6 9 17 4 12" />,
-  };
-
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      {paths[name]}
-    </svg>
-  );
-}
-
-type Package = {
-  name: string;
-  price: string;
-  period: string;
-  href: string;
-  badge?: string;
-  features: string[];
-  icon: FeatureIconName;
-};
-
-const packages: Package[] = [
-  {
-    name: "Full Body Checkup",
-    price: "4,500",
-    period: "/ year",
-    href: "/packages/full-body",
-    badge: "Most popular",
-    features: ["Complete blood count", "Lipid profile", "Liver & kidney function", "Thyroid panel", "Blood sugar"],
-    icon: "check",
-  },
-  {
-    name: "Diabetes Care",
-    price: "2,200",
-    period: "/ year",
-    href: "/packages/diabetes",
-    features: ["Fasting blood sugar", "HbA1c", "Post-prandial glucose", "Kidney function"],
-    icon: "clock",
-  },
-  {
-    name: "Heart Health",
-    price: "3,800",
-    period: "/ year",
-    href: "/packages/heart",
-    features: ["Lipid profile", "Cardiac enzymes", "Blood pressure panel", "Electrolytes"],
-    icon: "file",
-  },
-  {
-    name: "Women’s Wellness",
-    price: "3,200",
-    period: "/ year",
-    href: "/packages/women",
-    badge: "Best value",
-    features: ["Hormonal panel", "Thyroid function", "Complete blood count", "Vitamin D & B12"],
-    icon: "home",
-  },
+const featuredPackageDetails = [
+  { id: "full-body" },
+  { id: "diabetes" },
+  { id: "heart" },
+  { id: "women" },
 ] as const;
 
+function getPackage(id: (typeof featuredPackageDetails)[number]["id"]) {
+  const pkg = packages.find((item) => item.id === id);
+  if (!pkg) throw new Error(`Homepage package is missing for "${id}".`);
+  return pkg;
+}
+
+const featuredPackages = featuredPackageDetails.map((details) => ({
+  ...getPackage(details.id),
+  ...details,
+}));
+
 export function PopularPackages() {
+  function slidePackages(direction: -1 | 1, button: HTMLButtonElement) {
+    const track = button.closest(".home-featured-packages")?.querySelector<HTMLDivElement>(".home-featured-package-track");
+    const firstCard = track?.querySelector<HTMLElement>(".home-featured-package");
+    if (!track || !firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    let nextPosition = track.scrollLeft + direction * step;
+    const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+    if (direction > 0 && nextPosition > maxScroll + 1) {
+      nextPosition = 0;
+    } else if (direction < 0 && nextPosition < 0) {
+      nextPosition = maxScroll;
+    }
+    track.scrollTo({ left: nextPosition, behavior });
+  }
+
   return (
     <section className="popular-packages" aria-labelledby="popular-packages-title">
       <div className="popular-packages-inner">
-        <div className="section-heading">
-          <span className="section-eyebrow">Health packages</span>
-          <span className="section-decor" aria-hidden="true" />
-          <h2 id="popular-packages-title">Most popular packages</h2>
-          <p className="section-lead">
-            Curated health screening bundles designed for complete peace of mind.
-          </p>
-        </div>
+        <div className="home-package-showcase">
+          <div className="home-package-story">
+            <div className="home-package-story-image">
+              <Image
+                src="/images/jrl-hero-home-collection.png"
+                alt="A laboratory professional preparing a home sample collection kit"
+                fill
+                sizes="(max-width: 1000px) 100vw, 40vw"
+              />
+            </div>
+            <div className="home-package-story-copy">
+              <span className="home-package-story-eyebrow">JRL health packages</span>
+              <h2 id="popular-packages-title">Why choose a health package?</h2>
+              <p>
+                Packages group related tests together, so you can review what is included,
+                compare prices and choose screening that fits your needs.
+              </p>
+              <Link href="/packages">
+                Read more <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
 
-        <div className="package-row-wrap">
-          <div className="package-row" role="list">
-            {packages.map((pkg) => (
-              <article key={pkg.name} className={`package-card${pkg.badge ? " featured" : ""}`} role="listitem">
-                {pkg.badge && (
-                  <span className="package-badge">{pkg.badge}</span>
-                )}
-                <div className="package-body">
-                  <div className="package-pricing">
-                    <span className="package-currency">NPR</span>
-                    <span className="package-price">{pkg.price}</span>
-                    <span className="package-period">{pkg.period}</span>
+          <div className="home-featured-packages" role="region" aria-label="Featured health packages" aria-roledescription="carousel">
+            <div className="home-featured-package-track" role="group" aria-label="Featured packages; scroll horizontally to explore" tabIndex={0}>
+              {featuredPackages.map((pkg) => (
+                <article key={pkg.id} className="home-featured-package" role="group" aria-roledescription="slide" aria-label={`${pkg.name} package`}>
+                  <div className="home-featured-package-heading">
+                    <h3>{pkg.name}</h3>
+                    <span className="home-featured-package-eyebrow">{pkg.eyebrow}</span>
+                    <div className="home-featured-package-prices">
+                      {pkg.discountPrice ? (
+                        <>
+                          <span><small>Current price</small><s>Rs. {pkg.price}</s></span>
+                          <strong>Discounted price: Rs. {pkg.discountPrice}</strong>
+                        </>
+                      ) : (
+                        <strong>Package price: Rs. {pkg.price}</strong>
+                      )}
+                    </div>
                   </div>
-                  <h3 className="package-name">{pkg.name}</h3>
-                  <ul className="package-features" role="list">
-                    {pkg.features.map((feature, idx) => (
-                      <li key={idx} className="package-feature">
-                        <FeatureIcon name={pkg.icon} />
-                        <span>{feature}</span>
+                  <ul className="home-featured-package-features">
+                    {pkg.features.map((feature) => (
+                      <li key={feature}>
+                        <span aria-hidden="true"><i /></span>
+                        {feature}
                       </li>
                     ))}
                   </ul>
-                  <Link href={pkg.href} className="package-book" aria-label={`Book ${pkg.name}`}>
-                    Book package <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </article>
-            ))}
+                  <div className="home-featured-package-footer">
+                    <Link href={`/home-collection?package=${pkg.id}`}>
+                      Book package <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="home-featured-package-controls" role="group" aria-label="Package carousel controls">
+              <button type="button" aria-label="Previous health packages" onClick={(event) => slidePackages(-1, event.currentTarget)}>
+                <span aria-hidden="true">&lt;</span>
+              </button>
+              <button type="button" aria-label="Next health packages" onClick={(event) => slidePackages(1, event.currentTarget)}>
+                <span aria-hidden="true">&gt;</span>
+              </button>
+            </div>
           </div>
-        </div>
-
-        <div className="package-row-footer">
-          <Link href="/packages" className="view-all-packages">View all packages <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </section>

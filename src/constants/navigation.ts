@@ -1,7 +1,8 @@
 export const primaryNavigation = [
   { label: "Home", href: "/" },
   { label: "About JRL", href: "/about" },
-  { label: "Tests & Services", href: "/tests" },
+  { label: "Tests", href: "/tests" },
+  { label: "Services", href: "/services" },
   { label: "Health Packages", href: "/packages" },
   { label: "Home Collection", href: "/home-collection" },
   { label: "Contact", href: "/contact" },

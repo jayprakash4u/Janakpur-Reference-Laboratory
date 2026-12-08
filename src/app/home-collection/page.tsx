@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import Link from "next/link";
 
 function HomeCollectionIcon({ name }: { name: "map" | "phone" | "clock" | "check" | "home" | "file" }) {
   const paths = {
@@ -23,13 +24,21 @@ export default function HomeCollectionPage() {
     <>
       <SiteHeader />
       <section className="hc-hero" aria-labelledby="hc-title">
+        <div className="hc-hero-grid" aria-hidden="true" />
+        <div className="hc-hero-signal" aria-hidden="true">
+          <svg viewBox="0 0 1200 170" preserveAspectRatio="none">
+            <path d="M-20 120c170 0 205-28 325-28s130 45 250 45c108 0 126-85 234-85 100 0 128 58 220 58 72 0 111-20 211-20" />
+            <path d="M-20 132c180 0 215-28 335-28s140 44 250 44c108 0 126-84 234-84 100 0 128 57 220 57 72 0 111-19 211-19" />
+          </svg>
+        </div>
         <div className="hc-hero-inner">
-          <span className="section-eyebrow">Home Collection</span>
-          <span className="section-decor" aria-hidden="true" />
-          <h1 id="hc-title">Sample collection at your doorstep</h1>
-          <p className="hc-lead">
-            Professional phlebotomist visits your home to collect samples safely and comfortably.
-          </p>
+          <nav className="hc-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Home Collection</span>
+          </nav>
+          <div className="hc-hero-copy">
+            <span className="hc-hero-kicker"><i aria-hidden="true" /> JRL doorstep care</span>
+            <h1 id="hc-title">Home <em>Collection.</em></h1>
+          </div>
         </div>
       </section>
 
@@ -37,35 +46,10 @@ export default function HomeCollectionPage() {
         <div className="hc-body-inner">
           <div className="hc-layout">
             <div className="hc-info">
-              <div className="hc-benefits" role="list">
-                <article className="hc-benefit-card" role="listitem">
-                  <span className="hc-benefit-icon"><HomeCollectionIcon name="home" /></span>
-                  <div className="hc-benefit-copy">
-                    <h3 className="hc-benefit-title">No travel needed</h3>
-                    <p className="hc-benefit-text">We come to your home at your preferred time.</p>
-                  </div>
-                </article>
-                <article className="hc-benefit-card" role="listitem">
-                  <span className="hc-benefit-icon"><HomeCollectionIcon name="check" /></span>
-                  <div className="hc-benefit-copy">
-                    <h3 className="hc-benefit-title">Safe &amp; hygienic</h3>
-                    <p className="hc-benefit-text">Sterile kits and trained phlebotomists every time.</p>
-                  </div>
-                </article>
-                <article className="hc-benefit-card" role="listitem">
-                  <span className="hc-benefit-icon"><HomeCollectionIcon name="file" /></span>
-                  <div className="hc-benefit-copy">
-                    <h3 className="hc-benefit-title">Digital reports</h3>
-                    <p className="hc-benefit-text">Secure online access once samples are processed.</p>
-                  </div>
-                </article>
-              </div>
-
               <div className="hc-process-wrap">
                 <div className="hc-section-heading">
                   <span className="section-eyebrow">How it works</span>
-                  <span className="section-decor" aria-hidden="true" />
-                  <h2 className="hc-section-title">Three simple steps</h2>
+                  <h2 className="hc-section-title">Three simple steps.</h2>
                 </div>
 
                 <div className="hc-process-grid" role="list">
@@ -94,11 +78,11 @@ export default function HomeCollectionPage() {
               </div>
 
               <div className="hc-contact-wrap">
-                <h3 className="hc-contact-title">Questions?</h3>
-                <p className="hc-contact-text">Call or WhatsApp us to schedule your home collection.</p>
+                <span className="hc-contact-icon"><HomeCollectionIcon name="phone" /></span>
+                <div><h3 className="hc-contact-title">Need help booking?</h3>
+                <p className="hc-contact-text">Call our care team.</p></div>
                 <div className="hc-contact-actions">
-                  <a href="tel:+97741523450" className="hc-contact-btn hc-contact-btn-primary">Call 041-523450</a>
-                  <a href="https://wa.me/9779808963310" className="hc-contact-btn hc-contact-btn-secondary" target="_blank" rel="noreferrer">WhatsApp · 980-8963310</a>
+                  <a href="tel:+97741523450" className="hc-contact-btn">041-523450 <span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </div>
@@ -107,8 +91,8 @@ export default function HomeCollectionPage() {
               <form className="hc-form" action="/api/home-collection" method="post" role="form">
                 <div className="hc-form-heading">
                   <span className="section-eyebrow">Book online</span>
-                  <span className="section-decor" aria-hidden="true" />
                   <h2 className="hc-form-title">Request home collection</h2>
+                  <p>Share your details and our team will call to confirm.</p>
                 </div>
 
                 <div className="hc-form-grid">
@@ -120,11 +104,11 @@ export default function HomeCollectionPage() {
                     <label htmlFor="hc-phone" className="hc-form-label">Phone number</label>
                     <input id="hc-phone" name="phone" type="tel" required placeholder="+977 98xxxxxxxx" />
                   </div>
-                  <div className="hc-form-field hc-form-field-full">
+                  <div className="hc-form-field">
                     <label htmlFor="hc-date" className="hc-form-label">Preferred date</label>
                     <input id="hc-date" name="date" type="date" required />
                   </div>
-                  <div className="hc-form-field hc-form-field-full">
+                  <div className="hc-form-field">
                     <label htmlFor="hc-time" className="hc-form-label">Preferred time</label>
                     <select id="hc-time" name="time" required>
                       <option value="">Select time slot</option>
@@ -138,13 +122,14 @@ export default function HomeCollectionPage() {
                     <textarea id="hc-address" name="address" rows={3} required placeholder="Your complete address in Janakpur"></textarea>
                   </div>
                   <div className="hc-form-field hc-form-field-full">
-                    <label htmlFor="hc-tests" className="hc-form-label">Tests or package</label>
+                    <label htmlFor="hc-tests" className="hc-form-label">Tests or package (optional)</label>
                     <input id="hc-tests" name="tests" type="text" placeholder="e.g. Full Body Checkup, CBC, Thyroid" />
                   </div>
                 </div>
 
                 <div className="hc-form-actions">
                   <button type="submit" className="hc-form-submit">Request home collection</button>
+                  <small>No online payment required.</small>
                 </div>
               </form>
             </div>

@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import Link from "next/link";
 
 function ContactIcon({ name }: { name: "map" | "phone" | "email" | "clock" }) {
   const paths = {
@@ -21,10 +22,21 @@ export default function ContactPage() {
     <>
       <SiteHeader />
       <section className="contact-hero" aria-labelledby="contact-title">
+        <div className="contact-hero-grid" aria-hidden="true" />
+        <div className="contact-hero-signal" aria-hidden="true">
+          <svg viewBox="0 0 1200 250" preserveAspectRatio="none">
+            <path d="M-20 170C150 170 185 135 305 135c120 0 130 55 250 55 108 0 126-110 234-110 100 0 128 73 220 73 72 0 111-25 211-25" />
+            <path d="M-20 185C160 185 195 150 315 150c120 0 140 55 250 55 108 0 126-110 234-110 100 0 128 73 220 73 72 0 111-25 211-25" />
+          </svg>
+        </div>
         <div className="contact-hero-inner">
-          <span className="section-eyebrow">Contact us</span>
-          <span className="section-decor" aria-hidden="true" />
-          <h1 id="contact-title">Get in touch with JRL</h1>
+          <nav className="contact-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Contact</span>
+          </nav>
+          <div className="contact-hero-copy">
+            <span className="contact-hero-kicker"><i aria-hidden="true" /> JRL care desk</span>
+            <h1 id="contact-title">Contact <em>JRL.</em></h1>
+          </div>
         </div>
       </section>
 

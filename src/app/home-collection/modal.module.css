@@ -1,0 +1,204 @@
+.backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  background: rgb(5 20 36 / 58%);
+  backdrop-filter: blur(2px);
+}
+
+.dialog {
+  width: min(100%, 480px);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #17283b;
+  background: #fff;
+  box-shadow: -16px 0 48px rgb(3 23 43 / 18%);
+  animation: slide-in 180ms ease-out;
+}
+
+.header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e3eaf1;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: #0755a6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.header h2 {
+  margin: 0;
+  color: #10385f;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+}
+
+.closeButton {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #647487;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  color: #102033;
+  background: #f1f5f9;
+}
+
+.closeButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 20px 24px 28px;
+  overscroll-behavior: contain;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label,
+.genderField legend {
+  color: #34465a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field label span {
+  color: #758394;
+  font-weight: 400;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: #17283b;
+  background: #f8fafc;
+  border: 1px solid #d8e0e8;
+  border-radius: 5px;
+  outline: 0;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  background: #fff;
+  border-color: #0755a6;
+  box-shadow: 0 0 0 3px rgb(7 85 166 / 12%);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8996a5;
+}
+
+.field textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+.scheduleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.note {
+  margin: 0;
+  color: #6b7888;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.submitButton {
+  min-height: 46px;
+  color: #fff;
+  background: #0755a6;
+  border: 1px solid #0755a6;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.submitButton:hover {
+  background: #063f78;
+  border-color: #063f78;
+}
+
+.closeButton:focus-visible,
+.submitButton:focus-visible {
+  outline: 3px solid rgb(7 85 166 / 30%);
+  outline-offset: 2px;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: .8;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 16px 18px;
+  }
+
+  .form {
+    padding: 18px 18px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    animation: none;
+  }
+}

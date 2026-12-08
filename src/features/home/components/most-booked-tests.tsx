@@ -1,70 +1,120 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { tests } from "@/app/tests/test-data";
 
-type TestIconName = "blood" | "glucose" | "thyroid" | "lipid" | "kidney" | "vitamin";
-
-function TestIcon({ name }: { name: TestIconName }) {
-  const paths = {
-    blood: <><path d="M13 7h10M15 7v25.5a6 6 0 0 0 12 0V7M15 16h12M18 3h7" /><path d="M16 26h10v6.5a5 5 0 0 1-10 0Z" /></>,
-    glucose: <><circle cx="12" cy="12" r="8" /><path d="M12 16v-4M12 8v-4M16 12h4M8 12h4" /></>,
-    thyroid: <><path d="M18 9c0 6-7 7.5-7 16 0 6 3.8 10 8 10 3.2 0 5-2 5-5V18M30 9c0 6 7 7.5 7 16 0 6-3.8 10-8 10-3.2 0-5-2-5-5V18" /></>,
-    lipid: <><circle cx="12" cy="12" r="7" /><path d="M5 12a7 7 0 1 0 7 7h0a7 7 0 0 0-7-7Z" /><path d="M12 12l3-3M12 12l-3 3" /></>,
-    kidney: <><path d="M7 14c7-5 17-6 25-2" /><path d="M24 13v20M24 21c4-2 8-2 12-.5" /></>,
-    vitamin: <><circle cx="12" cy="12" r="8" /><path d="M12 4v16M4 12h16M12 4l-4 4M12 20l4-4" /></>,
-  };
-
+function ArrowIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      {paths[name]}
+      <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
 }
 
-type BookedTest = {
-  name: string;
-  price: string;
-  turnaround: string;
-  icon: TestIconName;
-  href: string;
-};
-
-const bookedTests: BookedTest[] = [
-  { name: "Complete Blood Count", price: "NPR 600", turnaround: "6 hrs", icon: "blood", href: "/tests?search=cbc" },
-  { name: "Fasting Blood Sugar", price: "NPR 300", turnaround: "4 hrs", icon: "glucose", href: "/tests?search=fbs" },
-  { name: "Thyroid Profile", price: "NPR 1,800", turnaround: "24 hrs", icon: "thyroid", href: "/tests?search=thyroid" },
-  { name: "Lipid Panel", price: "NPR 1,200", turnaround: "6 hrs", icon: "lipid", href: "/tests?search=lipid" },
-  { name: "Kidney Function", price: "NPR 1,500", turnaround: "6 hrs", icon: "kidney", href: "/tests?search=kft" },
-  { name: "Vitamin D Test", price: "NPR 2,000", turnaround: "24 hrs", icon: "vitamin", href: "/tests?search=vitamin-d" },
-] as const;
-
 export function MostBookedTests() {
+  const testCarouselRef = useRef<HTMLDivElement>(null);
+  const testTrackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const carousel = testCarouselRef.current;
+    const track = testTrackRef.current;
+    if (!carousel || !track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const intervalId = window.setInterval(() => {
+      if (carousel.matches(":hover") || carousel.contains(document.activeElement) || document.hidden) return;
+
+      const firstCard = track.querySelector<HTMLElement>(".home-test-card");
+      if (!firstCard) return;
+
+      const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      const step = firstCard.getBoundingClientRect().width + gap;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 0) return;
+
+      const nextPosition = track.scrollLeft + step;
+      track.scrollTo({
+        left: nextPosition > maxScroll + 1 ? 0 : nextPosition,
+        behavior: "smooth",
+      });
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  function slideTests(direction: -1 | 1, button: HTMLButtonElement) {
+    const track = button.closest(".home-test-carousel")?.querySelector<HTMLDivElement>(".home-test-grid");
+    const firstCard = track?.querySelector<HTMLElement>(".home-test-card");
+    if (!track || !firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    let nextPosition = track.scrollLeft + direction * step;
+    const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+    if (direction > 0 && nextPosition > maxScroll + 1) {
+      nextPosition = 0;
+    } else if (direction < 0 && nextPosition < 0) {
+      nextPosition = maxScroll;
+    }
+    track.scrollTo({ left: nextPosition, behavior });
+  }
+
   return (
     <section className="most-booked-tests" aria-labelledby="most-booked-tests-title">
       <div className="most-booked-tests-inner">
-        <div className="section-heading">
-          <span className="section-eyebrow">Trending tests</span>
-          <span className="section-decor" aria-hidden="true" />
-          <h2 id="most-booked-tests-title">Most booked tests</h2>
-          <p className="section-lead">
-            The tests our patients book most often. Quick, reliable, and affordably priced.
-          </p>
+        <div className="home-section-header">
+          <div className="section-heading">
+            <span className="section-eyebrow">Trending tests</span>
+            <h2 id="most-booked-tests-title">Laboratory tests at a glance.</h2>
+          </div>
+          <Link href="/tests" className="view-all-tests">
+            View all tests <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
-        <div className="booked-tests-grid" role="list">
-          {bookedTests.map((test) => (
-            <article key={test.name} className="booked-test-card" role="listitem">
-              <Link href={test.href} className="booked-test-link" aria-label={`Book ${test.name}`}>
-                <div className="booked-test-top">
-                  <span className="booked-test-icon"><TestIcon name={test.icon} /></span>
-                  <span className="booked-test-price">{test.price}</span>
-                </div>
-                <h3 className="booked-test-name">{test.name}</h3>
-                <p className="booked-test-turnaround">
-                  <span className="turnaround-label">Results in</span>
-                  <span className="turnaround-value">{test.turnaround}</span>
+        <div className="home-test-carousel" ref={testCarouselRef}>
+          <div className="home-test-grid" role="list" aria-label="Trending tests carousel" aria-roledescription="carousel" aria-live="off" tabIndex={0} ref={testTrackRef}>
+            {tests.map((test) => (
+              <article key={test.code} className="home-test-card" role="listitem">
+                <h3 className="home-test-name">{test.name}</h3>
+                <p className="home-test-turnaround">
+                  Reports in <strong>{test.time}</strong>
                 </p>
-              </Link>
-            </article>
-          ))}
+                <div className="home-test-details">
+                  <div>
+                    <span>Sample type</span>
+                    <strong>{test.sampleType}</strong>
+                  </div>
+                  <div>
+                    <span>Gender</span>
+                    <strong>{test.gender}</strong>
+                  </div>
+                </div>
+                <div className="home-test-test-details">
+                  <div className="home-test-code">
+                    <small>Test</small>
+                    <span>{test.code}</span>
+                  </div>
+                </div>
+                <div className="home-test-price">Rs. {test.price}</div>
+                <div className="home-test-footer">
+                  <Link href={`/home-collection?test=${test.code.toLowerCase()}`}>
+                    <span>Book test</span> <ArrowIcon />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="home-test-carousel-controls" role="group" aria-label="Trending test carousel controls">
+            <button type="button" aria-label="Previous trending tests" onClick={(event) => slideTests(-1, event.currentTarget)}>
+              <span aria-hidden="true">&lt;</span>
+            </button>
+            <button type="button" aria-label="Next trending tests" onClick={(event) => slideTests(1, event.currentTarget)}>
+              <span aria-hidden="true">&gt;</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
