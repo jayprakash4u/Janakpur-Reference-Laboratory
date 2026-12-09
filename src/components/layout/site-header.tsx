@@ -82,7 +82,7 @@ export function SiteHeader() {
                 {languages.map((language) => <option key={language.code} value={language.code}>{language.shortLabel}</option>)}
               </select>
             </label>
-            <Link href="/appointments" className="button button-primary"><Icon name="calendar" />Book a test</Link>
+            <Link href="/tests" className="button button-primary"><Icon name="calendar" />Book a test</Link>
             <button type="button" className="mobile-menu-button" aria-expanded={menuOpen} aria-controls={menuId} aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} onClick={() => setMenuOpen((open) => !open)}>
               <Icon name={menuOpen ? "x" : "menu"} />
             </button>
@@ -130,7 +130,7 @@ export function SiteHeader() {
               <a href="tel:+97741523450"><Icon name="phone" />041-523450</a>
               <a href="https://wa.me/9779808963310" target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp · 980-8963310</a>
             </div>
-            <div className="mobile-actions"><Link href="/reports" className="button button-secondary">View reports</Link><Link href="/appointments" className="button button-primary">Book a test</Link></div>
+            <div className="mobile-actions"><Link href="/reports" className="button button-secondary">View reports</Link><Link href="/tests" className="button button-primary">Book a test</Link></div>
           </aside>
         </nav>
       </div>

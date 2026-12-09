@@ -57,7 +57,7 @@ export function HomeCollectionModal({ initialSelection }: { initialSelection: st
         <header className={styles.header}>
           <div>
             <span className={styles.eyebrow}>JRL Home Collection</span>
-            <h2 id="home-collection-title">Book a Home Visit</h2>
+            <h2 id="home-collection-title">Book tests or a package</h2>
           </div>
           <button ref={closeButtonRef} className={styles.closeButton} type="button" aria-label="Close home collection form" onClick={() => router.back()}>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
@@ -75,6 +75,34 @@ export function HomeCollectionModal({ initialSelection }: { initialSelection: st
           <div className={styles.field}>
             <label htmlFor="hc-phone">Phone number</label>
             <input id="hc-phone" name="phone" type="tel" autoComplete="tel" required placeholder="+977 98xxxxxxxx" />
+          </div>
+
+          <div className={styles.scheduleGrid}>
+            <div className={styles.field}>
+              <label htmlFor="hc-email">Email address <span>(optional)</span></label>
+              <input id="hc-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="hc-age">Age</label>
+              <input id="hc-age" name="age" type="number" min="0" max="120" inputMode="numeric" required placeholder="Age" />
+            </div>
+          </div>
+
+          <div className={styles.scheduleGrid}>
+            <div className={styles.field}>
+              <label htmlFor="hc-gender">Gender</label>
+              <select id="hc-gender" name="gender" required defaultValue="">
+                <option value="" disabled>Select gender</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="other">Other</option>
+                <option value="prefer-not-to-say">Prefer not to say</option>
+              </select>
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="hc-city">City</label>
+              <input id="hc-city" name="city" type="text" required defaultValue="Janakpur" autoComplete="address-level2" />
+            </div>
           </div>
 
           <div className={styles.scheduleGrid}>
@@ -103,8 +131,13 @@ export function HomeCollectionModal({ initialSelection }: { initialSelection: st
             <input id="hc-tests" name="tests" type="text" defaultValue={initialSelection} placeholder="e.g. CBC, Thyroid, Full Body Checkup" />
           </div>
 
-          <p className={styles.note}>Our team will call to confirm your home collection.</p>
-          <button className={styles.submitButton} type="submit">Request a call back</button>
+          <div className={styles.field}>
+            <label htmlFor="hc-details">Brief details <span>(optional)</span></label>
+            <textarea id="hc-details" name="details" rows={2} placeholder="Any relevant notes, preferred contact method, or questions" />
+          </div>
+
+          <p className={styles.note}>You’ll review and send this request to JRL on WhatsApp. Our team will call to confirm availability, preparation, and the final amount.</p>
+          <button className={styles.submitButton} type="submit">Continue on WhatsApp</button>
         </form>
       </section>
     </div>

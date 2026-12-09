@@ -5,6 +5,8 @@ import "@/features/home/components/popular-packages.css";
 import "@/features/home/components/most-booked-tests.css";
 import "@/features/home/components/patient-testimonials.css";
 import "@/features/home/components/lifestyle-screening.css";
+import "@/components/details/item-details.css";
+import "@/components/booking/appointment-booking.css";
 
 export const metadata: Metadata = {
   title: {

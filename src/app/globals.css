@@ -56,7 +56,7 @@ a.utility-link:hover { color: var(--white); }
 .accreditation-image { width: 278px; height: 104px; max-width: none; object-fit: contain; transform: translateY(-23px); }
 .responsive-trust { display: none; }
 .header-search { height: 50px; min-width: 250px; max-width: 520px; flex: 1 1 420px; display: flex; align-items: center; gap: 10px; padding-left: 15px; background: var(--neutral-50); border: 1px solid var(--neutral-200); border-radius: 6px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%); transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease; }
-.header-search:focus-within { background: var(--white); border-color: var(--primary-600); box-shadow: 0 0 0 3px rgb(11 103 194 / 12%); }
+.header-search:focus-within { background: var(--white); border-color: var(--primary-600); box-shadow: none; }
 .header-search > .icon { color: var(--primary-700); }
 .header-search input { min-width: 0; flex: 1; height: 100%; color: var(--neutral-950); background: transparent; border: 0; outline: 0; font-size: 14px; }
 .header-search input::placeholder { color: #788797; }
@@ -289,10 +289,10 @@ a.utility-link:hover { color: var(--white); }
 .form-field { display: flex; flex-direction: column; gap: 5px; }
 .form-field.full-width { grid-column: 1 / -1; }
 .form-label { color: var(--neutral-800); font-size: 12px; font-weight: 650; letter-spacing: 0; text-transform: none; }
-.form-field input, .form-field select, .form-field textarea { height: 44px; color: var(--neutral-950); background: var(--white); border: 1px solid var(--neutral-200); border-radius: 5px; outline: 0; font-size: 13px; padding: 0 12px; transition: border-color 160ms ease, box-shadow 160ms ease; font-family: inherit; }
+.form-field input, .form-field select, .form-field textarea { height: 44px; color: var(--neutral-950); background: var(--white); border: 1px solid var(--neutral-200); border-radius: 5px; outline: 0; font-size: 13px; padding: 0 12px; transition: border-color 160ms ease; font-family: inherit; }
 .form-field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526173' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; padding-right: 40px; }
 .form-field textarea { height: 104px; resize: vertical; padding-top: 10px; }
-.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--primary-600); box-shadow: 0 0 0 3px rgb(11 103 194 / 12%); }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--primary-600); box-shadow: none; }
 .form-field input::placeholder, .form-field textarea::placeholder { color: var(--neutral-400); }
 .form-actions { margin-top: 0; }
 .form-submit { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 0 24px; color: var(--white); background: var(--primary-700); border: 1px solid var(--primary-700); border-radius: 5px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 160ms ease, border-color 160ms ease; }
@@ -402,10 +402,10 @@ a.utility-link:hover { color: var(--white); }
 .hc-form-field { display: flex; flex-direction: column; gap: 6px; }
 .hc-form-field-full { grid-column: 1 / -1; }
 .hc-form-label { color: var(--neutral-800); font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
-.hc-form-field input, .hc-form-field select, .hc-form-field textarea { height: 48px; color: var(--neutral-950); background: var(--white); border: 1px solid var(--neutral-200); border-radius: 6px; outline: 0; font-size: 14px; padding: 0 16px; transition: border-color 160ms ease, box-shadow 160ms ease; font-family: inherit; }
+.hc-form-field input, .hc-form-field select, .hc-form-field textarea { height: 48px; color: var(--neutral-950); background: var(--white); border: 1px solid var(--neutral-200); border-radius: 6px; outline: 0; font-size: 14px; padding: 0 16px; transition: border-color 160ms ease; font-family: inherit; }
 .hc-form-field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526173' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; padding-right: 40px; }
 .hc-form-field textarea { height: 100px; resize: vertical; padding-top: 12px; }
-.hc-form-field input:focus, .hc-form-field select:focus, .hc-form-field textarea:focus { border-color: var(--primary-600); box-shadow: 0 0 0 3px rgb(11 103 194 / 12%); }
+.hc-form-field input:focus, .hc-form-field select:focus, .hc-form-field textarea:focus { border-color: var(--primary-600); box-shadow: none; }
 .hc-form-field input::placeholder, .hc-form-field textarea::placeholder { color: var(--neutral-400); }
 .hc-form-actions { display:flex; align-items:center; gap:16px; margin-top: 8px; }
 .hc-form-actions small { color:#758393; font-size:11px }

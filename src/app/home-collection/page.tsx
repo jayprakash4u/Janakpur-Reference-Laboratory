@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import Link from "next/link";
+import { getBookingSelection } from "@/lib/booking-selection";
 
 function HomeCollectionIcon({ name }: { name: "map" | "phone" | "clock" | "check" | "home" | "file" }) {
   const paths = {
@@ -19,7 +20,12 @@ function HomeCollectionIcon({ name }: { name: "map" | "phone" | "clock" | "check
   );
 }
 
-export default function HomeCollectionPage() {
+type HomeCollectionPageProps = {
+  searchParams: Promise<{ test?: string | string[]; package?: string | string[] }>;
+};
+
+export default async function HomeCollectionPage({ searchParams }: HomeCollectionPageProps) {
+  const initialSelection = getBookingSelection(await searchParams);
   return (
     <>
       <SiteHeader />
@@ -92,7 +98,7 @@ export default function HomeCollectionPage() {
                 <div className="hc-form-heading">
                   <span className="section-eyebrow">Book online</span>
                   <h2 className="hc-form-title">Request home collection</h2>
-                  <p>Share your details and our team will call to confirm.</p>
+                  <p>Share your details, then send the request securely to JRL on WhatsApp.</p>
                 </div>
 
                 <div className="hc-form-grid">
@@ -103,6 +109,28 @@ export default function HomeCollectionPage() {
                   <div className="hc-form-field">
                     <label htmlFor="hc-phone" className="hc-form-label">Phone number</label>
                     <input id="hc-phone" name="phone" type="tel" required placeholder="+977 98xxxxxxxx" />
+                  </div>
+                  <div className="hc-form-field">
+                    <label htmlFor="hc-email" className="hc-form-label">Email address (optional)</label>
+                    <input id="hc-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" />
+                  </div>
+                  <div className="hc-form-field">
+                    <label htmlFor="hc-age" className="hc-form-label">Age</label>
+                    <input id="hc-age" name="age" type="number" min="0" max="120" inputMode="numeric" required placeholder="Age" />
+                  </div>
+                  <div className="hc-form-field">
+                    <label htmlFor="hc-gender" className="hc-form-label">Gender</label>
+                    <select id="hc-gender" name="gender" required defaultValue="">
+                      <option value="" disabled>Select gender</option>
+                      <option value="female">Female</option>
+                      <option value="male">Male</option>
+                      <option value="other">Other</option>
+                      <option value="prefer-not-to-say">Prefer not to say</option>
+                    </select>
+                  </div>
+                  <div className="hc-form-field">
+                    <label htmlFor="hc-city" className="hc-form-label">City</label>
+                    <input id="hc-city" name="city" type="text" required defaultValue="Janakpur" autoComplete="address-level2" />
                   </div>
                   <div className="hc-form-field">
                     <label htmlFor="hc-date" className="hc-form-label">Preferred date</label>
@@ -123,13 +151,17 @@ export default function HomeCollectionPage() {
                   </div>
                   <div className="hc-form-field hc-form-field-full">
                     <label htmlFor="hc-tests" className="hc-form-label">Tests or package (optional)</label>
-                    <input id="hc-tests" name="tests" type="text" placeholder="e.g. Full Body Checkup, CBC, Thyroid" />
+                    <input id="hc-tests" name="tests" type="text" defaultValue={initialSelection} placeholder="e.g. Full Body Checkup, CBC, Thyroid" />
+                  </div>
+                  <div className="hc-form-field hc-form-field-full">
+                    <label htmlFor="hc-details" className="hc-form-label">Brief details (optional)</label>
+                    <textarea id="hc-details" name="details" rows={3} placeholder="Any relevant notes, preferred contact method, or questions"></textarea>
                   </div>
                 </div>
 
                 <div className="hc-form-actions">
-                  <button type="submit" className="hc-form-submit">Request home collection</button>
-                  <small>No online payment required.</small>
+                  <button type="submit" className="hc-form-submit">Continue on WhatsApp</button>
+                  <small>No online payment required. JRL will confirm the final amount.</small>
                 </div>
               </form>
             </div>

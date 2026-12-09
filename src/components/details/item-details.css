@@ -1,0 +1,296 @@
+.item-details-backdrop,
+.appointment-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(7 24 42 / 58%);
+  backdrop-filter: blur(3px);
+}
+
+.item-details-backdrop {
+  z-index: 1100;
+}
+
+.item-details-dialog,
+.appointment-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 560px);
+  max-height: min(88dvh, 760px);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgb(220 227 234 / 85%);
+  border-radius: 0;
+  box-shadow: 0 22px 64px rgb(4 24 44 / 28%);
+  font-family: Arial, Helvetica, sans-serif;
+  animation: modal-enter 180ms ease-out both;
+}
+
+.item-details-dialog > header,
+.appointment-dialog > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px 22px;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.appointment-dialog header small {
+  color: #0755a6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.appointment-dialog h2 {
+  margin: 6px 0 0;
+  color: #102033;
+  font-size: clamp(20px, 2.5vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.item-details-dialog h2 {
+  margin: 0;
+  color: #17283b;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.item-details-dialog header > button,
+.appointment-dialog header > button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #526173;
+  background: #f3f6f8;
+  border: 1px solid #e8edf2;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.item-details-dialog header > button:hover,
+.appointment-dialog header > button:hover {
+  color: #102033;
+  background: #eaf0f6;
+  border-color: #dce3ea;
+}
+
+.item-details-dialog header > button svg,
+.appointment-dialog header > button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.item-details-body {
+  display: grid;
+  gap: 18px;
+  overflow-y: auto;
+  padding: 7px 22px 20px;
+}
+
+.item-details-body dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.item-details-body dl > div {
+  display: grid;
+  grid-template-columns: minmax(105px, 0.34fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px 4px;
+  border-bottom: 1px solid #e4e9ef;
+}
+
+.item-details-body dt {
+  color: #758393;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.item-details-body dd {
+  margin: 0;
+  color: #26374a;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.item-details-includes h3 {
+  margin: 0 0 6px;
+  color: #17283b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.item-details-includes ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-details-includes li {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  padding: 10px 4px;
+  color: #34465a;
+  border-bottom: 1px solid #e4e9ef;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.item-details-includes li::before {
+  flex: 0 0 auto;
+  margin-right: 9px;
+  color: #0755a6;
+  content: "✓";
+  font-weight: 800;
+}
+
+.item-details-body > p {
+  margin: 0;
+  color: #68788a;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.item-details-dialog > footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px;
+  background: #fff;
+  border-top: 1px solid #e4e9ef;
+}
+
+.item-details-dialog > footer > * {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.item-details-dialog > footer > button {
+  color: #425267;
+  background: #fff;
+  border: 1px solid #dce3ea;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.item-details-dialog > footer > button:hover {
+  background: #f3f6f8;
+  border-color: #cbd6e0;
+}
+
+.item-details-dialog > footer > .item-details-book {
+  color: #fff;
+  background: #0755a6;
+  border: 1px solid #0755a6;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.item-details-dialog > footer > .item-details-book:hover {
+  background: #064889;
+  border-color: #064889;
+  transform: translateY(-1px);
+}
+
+.item-details-dialog button:focus-visible,
+.item-details-dialog a:focus-visible,
+.appointment-dialog button:focus-visible,
+.appointment-dialog a:focus-visible {
+  outline: 3px solid rgb(11 103 194 / 30%);
+  outline-offset: 3px;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 560px) {
+  .item-details-backdrop,
+  .appointment-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .item-details-dialog,
+  .appointment-dialog {
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 0;
+  }
+
+  .item-details-dialog > header,
+  .appointment-dialog > header {
+    padding: 18px;
+  }
+
+  .item-details-body {
+    gap: 16px;
+    padding: 4px 18px 18px;
+  }
+
+  .item-details-dialog > footer {
+    padding: 12px 18px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .item-details-dialog > footer > * {
+    flex: 1;
+  }
+
+  .item-details-body dl > div {
+    grid-template-columns: minmax(90px, 0.32fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item-details-dialog,
+  .appointment-dialog {
+    animation: none;
+  }
+}

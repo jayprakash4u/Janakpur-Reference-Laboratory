@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const screeningAreas = [
   { title: "Blood Count", description: "Complete blood count", image: "/images/screening/blood-count.png" },
@@ -14,18 +14,31 @@ const screeningAreas = [
 
 export function LifestyleScreening() {
   const carouselRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  function moveCarousel(direction: -1 | 1) {
+  useEffect(() => {
     const carousel = carouselRef.current;
-    const card = carousel?.querySelector<HTMLElement>(".lifestyle-screening-card");
-    if (!carousel || !card) return;
+    const track = trackRef.current;
+    if (!carousel || !track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const supportsHover = window.matchMedia("(hover: hover)").matches;
 
-    const gap = Number.parseFloat(getComputedStyle(carousel).columnGap) || 0;
-    carousel.scrollBy({
-      left: direction * (card.getBoundingClientRect().width + gap) * 2,
-      behavior: "smooth",
-    });
-  }
+    const intervalId = window.setInterval(() => {
+      if ((supportsHover && carousel.matches(":hover")) || carousel.contains(document.activeElement) || document.hidden) return;
+
+      const firstCard = track.querySelector<HTMLElement>(".lifestyle-screening-card");
+      if (!firstCard) return;
+
+      const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      const step = firstCard.getBoundingClientRect().width + gap;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 0) return;
+
+      const nextPosition = track.scrollLeft + step;
+      track.scrollTo({ left: nextPosition > maxScroll + 1 ? 0 : nextPosition, behavior: "smooth" });
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   return (
     <section className="lifestyle-screening" aria-labelledby="lifestyle-screening-title">
@@ -44,18 +57,8 @@ export function LifestyleScreening() {
           </Link>
         </div>
 
-        <div className="lifestyle-screening-carousel">
-          <button
-            className="lifestyle-screening-arrow lifestyle-screening-previous"
-            type="button"
-            aria-label="Previous health screening cards"
-            onClick={() => moveCarousel(-1)}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-          <div className="lifestyle-screening-grid" ref={carouselRef}>
+        <div className="lifestyle-screening-carousel" role="region" aria-label="Health screening areas" aria-roledescription="carousel" ref={carouselRef}>
+          <div className="lifestyle-screening-grid" aria-live="off" tabIndex={0} ref={trackRef}>
             {screeningAreas.map((area) => (
               <Link className="lifestyle-screening-card" href="/tests" key={area.title}>
                 <span className="lifestyle-screening-illustration">
@@ -72,16 +75,6 @@ export function LifestyleScreening() {
               </Link>
             ))}
           </div>
-          <button
-            className="lifestyle-screening-arrow lifestyle-screening-next"
-            type="button"
-            aria-label="Next health screening cards"
-            onClick={() => moveCarousel(1)}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </button>
         </div>
       </div>
     </section>

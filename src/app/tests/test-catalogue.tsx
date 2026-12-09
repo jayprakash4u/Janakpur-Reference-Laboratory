@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useMobileFilterDrawer } from "@/hooks/use-mobile-filter-drawer";
 import { tests } from "./test-data";
 import styles from "./page.module.css";
 import clean from "./clean.module.css";
+import { ItemDetailsButton } from "@/components/details/item-details-button";
+import { AppointmentBookingButton } from "@/components/booking/appointment-booking";
 
 const filters = [
   ["all", "All tests"],
@@ -194,20 +195,24 @@ export function TestCatalogue() {
                   </div>
                   <div className={clean.price}>Rs. {t.price}</div>
                   <div className={clean.cardFooter}>
-                    <Link href={`/home-collection?test=${t.code.toLowerCase()}`}>
+                    <ItemDetailsButton
+                      title={t.name}
+                      price={t.price}
+                      label="View details"
+                      item={{ id: t.code.toLowerCase(), kind: "test", name: t.name, price: t.price, code: t.code }}
+                      facts={[
+                        { label: "Test code", value: t.code },
+                        { label: "Sample type", value: t.sampleType },
+                        { label: "For", value: t.gender },
+                        { label: "Report time", value: t.time },
+                      ]}
+                    />
+                    <AppointmentBookingButton item={{ id: t.code.toLowerCase(), kind: "test", name: t.name, price: t.price, code: t.code }}>
                       <span>Book test</span>
                       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <path d="M5 12h14M13 6l6 6-6 6" />
                       </svg>
-                    </Link>
-                    <button type="button">
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
-                        <circle cx="10" cy="20" r="1" />
-                        <circle cx="18" cy="20" r="1" />
-                      </svg>
-                      <span>Add to cart</span>
-                    </button>
+                    </AppointmentBookingButton>
                   </div>
                 </article>
               ))}

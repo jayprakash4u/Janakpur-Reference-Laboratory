@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const testimonialPlaceholders = [
   { id: "sample-collection", text: "Add approved patient feedback about sample collection here." },
@@ -10,11 +10,25 @@ const testimonialPlaceholders = [
 
 export function PatientTestimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const testimonial = testimonialPlaceholders[activeIndex];
+  const [isPaused, setIsPaused] = useState(false);
+  const visibleTestimonials = [
+    testimonialPlaceholders[activeIndex],
+    testimonialPlaceholders[(activeIndex + 1) % testimonialPlaceholders.length],
+  ];
 
   const showTestimonial = (index: number) => {
     setActiveIndex((index + testimonialPlaceholders.length) % testimonialPlaceholders.length);
   };
+
+  useEffect(() => {
+    if (isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const intervalId = window.setInterval(() => {
+      if (!document.hidden) setActiveIndex((current) => (current + 1) % testimonialPlaceholders.length);
+    }, 6000);
+
+    return () => window.clearInterval(intervalId);
+  }, [isPaused]);
 
   return (
     <section className="patient-testimonials" aria-labelledby="patient-testimonials-title">
@@ -26,7 +40,15 @@ export function PatientTestimonials() {
           </div>
         </div>
 
-        <div className="patient-testimonial-carousel">
+        <div
+          className="patient-testimonial-carousel"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false);
+          }}
+        >
           <div className="patient-testimonial-stage">
             <button
               className="patient-testimonial-arrow"
@@ -36,21 +58,29 @@ export function PatientTestimonials() {
             >
               <span aria-hidden="true">&lt;</span>
             </button>
-            <article
-              className="patient-testimonial-card"
-              aria-label={`Testimonial ${activeIndex + 1} of ${testimonialPlaceholders.length}`}
-              aria-live="polite"
-            >
-              <span className="patient-testimonial-label">Sample placeholder</span>
-              <blockquote>{testimonial.text}</blockquote>
-              <footer>
-                <span className="patient-testimonial-avatar" aria-hidden="true">J</span>
-                <span className="patient-testimonial-attribution">
-                  <strong>Attribution pending</strong>
-                  <small>Replace with approved display name</small>
-                </span>
-              </footer>
-            </article>
+            <div className="patient-testimonial-cards" aria-live="off">
+              {visibleTestimonials.map((testimonial, visibleIndex) => {
+                const testimonialIndex = (activeIndex + visibleIndex) % testimonialPlaceholders.length;
+
+                return (
+                  <article
+                    className="patient-testimonial-card"
+                    aria-label={`Testimonial ${testimonialIndex + 1} of ${testimonialPlaceholders.length}`}
+                    key={testimonial.id}
+                  >
+                    <span className="patient-testimonial-label">Sample placeholder</span>
+                    <blockquote>{testimonial.text}</blockquote>
+                    <footer>
+                      <span className="patient-testimonial-avatar" aria-hidden="true">J</span>
+                      <span className="patient-testimonial-attribution">
+                        <strong>Attribution pending</strong>
+                        <small>Replace with approved display name</small>
+                      </span>
+                    </footer>
+                  </article>
+                );
+              })}
+            </div>
             <button
               className="patient-testimonial-arrow"
               type="button"

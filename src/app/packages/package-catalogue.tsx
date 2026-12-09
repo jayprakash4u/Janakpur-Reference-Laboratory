@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { packages } from "./package-data";
 import styles from "./page.module.css";
 import { useMobileFilterDrawer } from "@/hooks/use-mobile-filter-drawer";
+import { ItemDetailsButton } from "@/components/details/item-details-button";
+import { AppointmentBookingButton } from "@/components/booking/appointment-booking";
 
 const filters = [
   ["all", "All packages"], ["complete", "Complete health"], ["diabetes", "Diabetes"], ["heart", "Heart health"], ["women", "Women’s health"],
@@ -142,7 +143,10 @@ export function PackageCatalogue() {
                     </div>
                   </div>
                   <ul>{pkg.features.map((feature) => <li key={feature}><span><CheckIcon /></span>{feature}</li>)}</ul>
-                  <div className={styles.cardFooter}><Link className={styles.bookButton} href={`/home-collection?package=${pkg.id}`}>Book package <span aria-hidden="true">→</span></Link></div>
+                  <div className={styles.cardFooter}>
+                    <ItemDetailsButton className={styles.detailsButton} title={pkg.name} price={pkg.discountPrice ?? pkg.price} features={pkg.features} label="View details" item={{ id: pkg.id, kind: "package", name: pkg.name, price: pkg.discountPrice ?? pkg.price }} />
+                    <AppointmentBookingButton className={styles.bookButton} item={{ id: pkg.id, kind: "package", name: pkg.name, price: pkg.discountPrice ?? pkg.price }}>Book package <span aria-hidden="true">→</span></AppointmentBookingButton>
+                  </div>
                 </article>
               ))}
             </div>

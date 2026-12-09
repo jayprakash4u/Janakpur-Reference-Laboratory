@@ -208,33 +208,51 @@
 }
 
 .home-test-footer {
+  display: flex;
+  gap: 8px;
   margin: 0 -18px;
-  padding: 8px 6px;
+  padding: 8px 10px;
   border-top: 1px solid #e5ebf0;
 }
 
-.home-test-footer a {
-  min-height: 42px;
+.home-test-footer button {
+  min-width: 0;
+  min-height: 40px;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 0;
+  padding: 0 8px;
   color: #29445f;
-  background: transparent;
-  border-radius: 4px;
+  background: #fff;
+  border: 1px solid #dce3ea;
+  border-radius: 3px;
+  cursor: pointer;
+  font: inherit;
   font-size: 11px;
   font-weight: 700;
-  text-decoration: none;
   transition: color 180ms ease, background 180ms ease;
 }
 
-.home-test-footer a:hover {
+.home-test-footer button:hover {
   color: #0755a6;
   background: #f3f8fc;
 }
 
-.home-test-footer a:focus-visible {
+.home-test-footer .home-test-book-button {
+  color: #fff;
+  background: #0755a6;
+  border-color: #0755a6;
+}
+
+.home-test-footer .home-test-book-button:hover {
+  color: #fff;
+  background: #063b73;
+  border-color: #063b73;
+}
+
+.home-test-footer button:focus-visible {
   outline: 2px solid #9fcfff;
   outline-offset: 1px;
 }
@@ -268,6 +286,10 @@
     grid-auto-columns: 100%;
     gap: 12px;
   }
+
+  .home-test-carousel-controls {
+    display: none;
+  }
 }
 
 @media (hover: none) {
@@ -279,7 +301,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-test-card,
-  .home-test-footer a,
+  .home-test-footer button,
   .home-test-carousel-controls button {
     transition: none;
   }

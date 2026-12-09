@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { tests } from "@/app/tests/test-data";
+import { AppointmentBookingButton } from "@/components/booking/appointment-booking";
+import { ItemDetailsButton } from "@/components/details/item-details-button";
 
 function ArrowIcon() {
   return (
@@ -20,9 +22,10 @@ export function MostBookedTests() {
     const carousel = testCarouselRef.current;
     const track = testTrackRef.current;
     if (!carousel || !track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const supportsHover = window.matchMedia("(hover: hover)").matches;
 
     const intervalId = window.setInterval(() => {
-      if (carousel.matches(":hover") || carousel.contains(document.activeElement) || document.hidden) return;
+      if ((supportsHover && carousel.matches(":hover")) || carousel.contains(document.activeElement) || document.hidden) return;
 
       const firstCard = track.querySelector<HTMLElement>(".home-test-card");
       if (!firstCard) return;
@@ -100,9 +103,22 @@ export function MostBookedTests() {
                 </div>
                 <div className="home-test-price">Rs. {test.price}</div>
                 <div className="home-test-footer">
-                  <Link href={`/home-collection?test=${test.code.toLowerCase()}`}>
+                  <ItemDetailsButton
+                    className="home-test-details-button"
+                    title={test.name}
+                    price={test.price}
+                    label="View details"
+                    item={{ id: test.code.toLowerCase(), kind: "test", name: test.name, price: test.price, code: test.code }}
+                    facts={[
+                      { label: "Test code", value: test.code },
+                      { label: "Sample type", value: test.sampleType },
+                      { label: "For", value: test.gender },
+                      { label: "Report time", value: test.time },
+                    ]}
+                  />
+                  <AppointmentBookingButton className="home-test-book-button" item={{ id: test.code.toLowerCase(), kind: "test", name: test.name, price: test.price, code: test.code }}>
                     <span>Book test</span> <ArrowIcon />
-                  </Link>
+                  </AppointmentBookingButton>
                 </div>
               </article>
             ))}

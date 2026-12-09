@@ -2,7 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { packages } from "@/app/packages/package-data";
+import { AppointmentBookingButton } from "@/components/booking/appointment-booking";
+import { ItemDetailsButton } from "@/components/details/item-details-button";
 
 const featuredPackageDetails = [
   { id: "full-body" },
@@ -23,6 +26,33 @@ const featuredPackages = featuredPackageDetails.map((details) => ({
 }));
 
 export function PopularPackages() {
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    const track = trackRef.current;
+    if (!carousel || !track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const supportsHover = window.matchMedia("(hover: hover)").matches;
+
+    const intervalId = window.setInterval(() => {
+      if ((supportsHover && carousel.matches(":hover")) || carousel.contains(document.activeElement) || document.hidden) return;
+
+      const firstCard = track.querySelector<HTMLElement>(".home-featured-package");
+      if (!firstCard) return;
+
+      const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      const step = firstCard.getBoundingClientRect().width + gap;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 0) return;
+
+      const nextPosition = track.scrollLeft + step;
+      track.scrollTo({ left: nextPosition > maxScroll + 1 ? 0 : nextPosition, behavior: "smooth" });
+    }, 5500);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   function slidePackages(direction: -1 | 1, button: HTMLButtonElement) {
     const track = button.closest(".home-featured-packages")?.querySelector<HTMLDivElement>(".home-featured-package-track");
     const firstCard = track?.querySelector<HTMLElement>(".home-featured-package");
@@ -68,8 +98,8 @@ export function PopularPackages() {
             </div>
           </div>
 
-          <div className="home-featured-packages" role="region" aria-label="Featured health packages" aria-roledescription="carousel">
-            <div className="home-featured-package-track" role="group" aria-label="Featured packages; scroll horizontally to explore" tabIndex={0}>
+          <div className="home-featured-packages" role="region" aria-label="Featured health packages" aria-roledescription="carousel" ref={carouselRef}>
+            <div className="home-featured-package-track" role="group" aria-label="Featured packages; scroll horizontally to explore" tabIndex={0} ref={trackRef}>
               {featuredPackages.map((pkg) => (
                 <article key={pkg.id} className="home-featured-package" role="group" aria-roledescription="slide" aria-label={`${pkg.name} package`}>
                   <div className="home-featured-package-heading">
@@ -95,9 +125,17 @@ export function PopularPackages() {
                     ))}
                   </ul>
                   <div className="home-featured-package-footer">
-                    <Link href={`/home-collection?package=${pkg.id}`}>
+                    <ItemDetailsButton
+                      className="home-featured-package-details-button"
+                      title={pkg.name}
+                      price={pkg.discountPrice ?? pkg.price}
+                      features={pkg.features}
+                      label="View details"
+                      item={{ id: pkg.id, kind: "package", name: pkg.name, price: pkg.discountPrice ?? pkg.price }}
+                    />
+                    <AppointmentBookingButton className="home-featured-package-book-button" item={{ id: pkg.id, kind: "package", name: pkg.name, price: pkg.discountPrice ?? pkg.price }}>
                       Book package <span aria-hidden="true">→</span>
-                    </Link>
+                    </AppointmentBookingButton>
                   </div>
                 </article>
               ))}

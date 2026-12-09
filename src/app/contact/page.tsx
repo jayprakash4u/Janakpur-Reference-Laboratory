@@ -79,8 +79,8 @@ export default function ContactPage() {
                 <div className="contact-info-copy">
                   <h3 className="contact-info-title">Email us</h3>
                   <p className="contact-info-text">
-                    <a href="mailto:info@janakireferencelab.com.np" className="contact-info-link">
-                      info@janakireferencelab.com.np
+                    <a href="mailto:janakireferencelaboratory@gmail.com" className="contact-info-link">
+                      janakireferencelaboratory@gmail.com
                     </a>
                   </p>
                 </div>

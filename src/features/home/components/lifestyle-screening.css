@@ -23,11 +23,15 @@
 
 .lifestyle-screening-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-columns: calc((100% - 48px) / 4);
+  grid-auto-flow: column;
   gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-.lifestyle-screening-arrow {
+.lifestyle-screening-grid::-webkit-scrollbar {
   display: none;
 }
 
@@ -47,6 +51,7 @@
   text-decoration: none;
   text-align: center;
   transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  scroll-snap-align: start;
 }
 
 .lifestyle-screening-card:hover {
@@ -97,7 +102,7 @@
   }
 
   .lifestyle-screening-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-columns: calc((100% - 32px) / 3);
   }
 }
 
@@ -122,43 +127,6 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-  }
-
-  .lifestyle-screening-grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .lifestyle-screening-carousel {
-    display: flex;
-    align-items: stretch;
-    gap: 8px;
-  }
-
-  .lifestyle-screening-arrow {
-    display: grid;
-    width: 34px;
-    min-height: 40px;
-    flex: 0 0 34px;
-    align-self: center;
-    place-items: center;
-    padding: 0;
-    color: #0755a6;
-    background: #fff;
-    border: 1px solid #dce5ed;
-    border-radius: 5px;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgb(16 32 51 / 6%);
-  }
-
-  .lifestyle-screening-arrow svg {
-    width: 19px;
-    height: 19px;
-    stroke-width: 2;
-  }
-
-  .lifestyle-screening-arrow:focus-visible {
-    outline: 2px solid #d80d18;
-    outline-offset: 2px;
   }
 
   .lifestyle-screening-card {
@@ -188,17 +156,8 @@
 }
 
 @media (max-width: 360px) {
-  .lifestyle-screening-arrow {
-    width: 30px;
-    flex-basis: 30px;
-  }
-
-  .lifestyle-screening-carousel {
-    gap: 6px;
-  }
-
   .lifestyle-screening-card {
-    flex-basis: calc((100% - 8px) / 2);
+    flex-basis: calc((100% - 10px) / 2);
   }
 }
 

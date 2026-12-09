@@ -1,4 +1,5 @@
 import { HomeCollectionModal } from "@/app/home-collection/home-collection-modal";
+import { getBookingSelection } from "@/lib/booking-selection";
 
 type HomeCollectionModalPageProps = {
   searchParams: Promise<{ test?: string | string[]; package?: string | string[] }>;
@@ -6,9 +7,7 @@ type HomeCollectionModalPageProps = {
 
 export default async function HomeCollectionModalPage({ searchParams }: HomeCollectionModalPageProps) {
   const query = await searchParams;
-  const selection = [query.test, query.package]
-    .flatMap((value) => Array.isArray(value) ? value : value ? [value] : [])
-    .join(", ");
+  const selection = getBookingSelection(query);
 
   return <HomeCollectionModal initialSelection={selection} />;
 }

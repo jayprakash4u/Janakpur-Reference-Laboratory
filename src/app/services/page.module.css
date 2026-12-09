@@ -208,7 +208,7 @@
 .searchField:focus-within {
   background: #fff;
   border-color: #0755a6;
-  box-shadow: 0 0 0 3px rgb(7 85 166 / 9%);
+  box-shadow: none;
 }
 
 .searchField svg {

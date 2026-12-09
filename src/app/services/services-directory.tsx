@@ -3,11 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { tests } from "../tests/test-data";
 import styles from "./page.module.css";
 import { useMobileFilterDrawer } from "@/hooks/use-mobile-filter-drawer";
-
-type ServiceCategory = "laboratory" | "collection" | "packages" | "reports";
+import { services, type ServiceCategory } from "./service-data";
 
 const filters: { id: "all" | ServiceCategory; label: string }[] = [
   { id: "all", label: "All services" },
@@ -16,93 +14,6 @@ const filters: { id: "all" | ServiceCategory; label: string }[] = [
   { id: "packages", label: "Health packages" },
   { id: "reports", label: "Report support" },
 ];
-
-const testDetails = {
-  blood: {
-    label: "Blood testing",
-    description: "Complete blood count test.",
-    image: "/images/screening/blood-count.png",
-  },
-  diabetes: {
-    label: "Diabetes testing",
-    description: "Fasting test to measure blood glucose.",
-    image: "/images/screening/diabetes.png",
-  },
-  thyroid: {
-    label: "Thyroid testing",
-    description: "Thyroid profile for evaluating thyroid function.",
-    image: "/images/screening/thyroid.png",
-  },
-  heart: {
-    label: "Heart health",
-    description: "Lipid panel related to heart health.",
-    image: "/images/screening/heart.png",
-  },
-  organ: {
-    label: "Kidney testing",
-    description: "Kidney function blood test.",
-    image: "/images/screening/kidney.png",
-  },
-  vitamin: {
-    label: "Vitamin testing",
-    description: "Blood test to measure vitamin D levels.",
-    image: "/images/screening/vitamin-d.png",
-  },
-} satisfies Record<(typeof tests)[number]["category"], { label: string; description: string; image: string }>;
-
-const laboratoryServices = tests.map((test) => {
-  const details = testDetails[test.category];
-  return {
-    id: test.code,
-    category: "laboratory" as const,
-    title: test.name,
-    label: details.label,
-    description: details.description,
-    image: details.image,
-    imageFit: "contain" as const,
-    details: `${test.sampleType} · ${test.time}`,
-    href: "/tests",
-    action: "Browse tests",
-  };
-});
-
-const otherServices = [
-  {
-    id: "home-collection",
-    category: "collection" as const,
-    title: "Home sample collection",
-    label: "Home collection",
-    description: "Arrange a convenient at-home sample collection with our team.",
-    image: "/images/jrl-hero-home-collection.png",
-    imageFit: "cover" as const,
-    href: "/home-collection",
-    action: "Request collection",
-  },
-  {
-    id: "health-packages",
-    category: "packages" as const,
-    title: "Health packages",
-    label: "Preventive screening",
-    description: "Compare JRL packages designed around common health needs.",
-    image: "/images/screening/health-package.png",
-    imageFit: "contain" as const,
-    href: "/packages",
-    action: "View packages",
-  },
-  {
-    id: "report-support",
-    category: "reports" as const,
-    title: "Digital report support",
-    label: "Patient support",
-    description: "Contact our team for help accessing an available report.",
-    image: "/images/jrl-hero-digital-reports.png",
-    imageFit: "cover" as const,
-    href: "/contact",
-    action: "Get report help",
-  },
-];
-
-const services = [...laboratoryServices, ...otherServices];
 
 export function ServicesDirectory() {
   const [query, setQuery] = useState("");
