@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { tests } from "@/app/tests/test-data";
+import type { AdminTest } from "@/app/admin/admin-data";
 import { AppointmentBookingButton } from "@/components/booking/appointment-booking";
 import { ItemDetailsButton } from "@/components/details/item-details-button";
 
@@ -14,7 +14,7 @@ function ArrowIcon() {
   );
 }
 
-export function MostBookedTests() {
+export function MostBookedTests({ tests }: { tests: AdminTest[] }) {
   const testCarouselRef = useRef<HTMLDivElement>(null);
   const testTrackRef = useRef<HTMLDivElement>(null);
 

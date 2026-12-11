@@ -24,7 +24,7 @@ const helpLinks = [
   { label: "Book a test", href: "/tests" },
   { label: "Health packages", href: "/packages" },
   { label: "Home collection", href: "/home-collection" },
-  { label: "Access reports", href: "/reports" },
+  { label: "Report access help", href: "/contact" },
 ];
 
 const popularLinks = [

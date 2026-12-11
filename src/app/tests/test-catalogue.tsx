@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useMobileFilterDrawer } from "@/hooks/use-mobile-filter-drawer";
 import { tests } from "./test-data";
 import styles from "./page.module.css";
@@ -26,6 +26,11 @@ export function TestCatalogue() {
   const [pageSize, setPageSize] = useState(10);
   const [page, setPage] = useState(1);
   const filterDrawer = useMobileFilterDrawer();
+
+  useEffect(() => {
+    const initialQuery = new URLSearchParams(window.location.search).get("q");
+    if (initialQuery) setQ(initialQuery);
+  }, []);
 
   const visible = useMemo(
     () =>

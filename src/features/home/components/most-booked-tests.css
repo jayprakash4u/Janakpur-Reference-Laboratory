@@ -46,8 +46,8 @@
   position: absolute;
   z-index: 2;
   top: 50%;
-  right: 8px;
-  left: 8px;
+  right: -17px;
+  left: -17px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -95,9 +95,9 @@
 .home-test-card {
   display: flex;
   min-width: 0;
-  min-height: 250px;
+  min-height: 220px;
   flex-direction: column;
-  padding: 20px 18px 0;
+  padding: 14px 18px 0;
   background: #fff;
   border: 1px solid #dce5ed;
   border-radius: 0;
@@ -128,9 +128,10 @@
 }
 
 .home-test-turnaround {
-  margin: 8px 0 15px;
+  margin: 5px 0 8px;
   color: #8492a1;
-  font-size: 10px;
+  font-size: 14px;
+  line-height: 1.35;
 }
 
 .home-test-turnaround strong {
@@ -143,26 +144,28 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 5px;
 }
 
 .home-test-details div {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .home-test-details span {
   color: #8492a1;
-  font-size: 8px;
+  font-size: 11px;
+  line-height: 1.25;
 }
 
 .home-test-details strong {
   overflow: hidden;
   color: #526173;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
+  line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -172,18 +175,18 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 0;
 }
 
 .home-test-code {
   display: grid;
   justify-items: start;
-  gap: 5px;
+  gap: 3px;
 }
 
 .home-test-code small {
   color: #758393;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .home-test-code span {
@@ -191,14 +194,14 @@
   color: #0755a6;
   background: #e9f7f5;
   border-radius: 3px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 }
 
 .home-test-price {
   align-self: flex-end;
-  margin: auto -18px 12px 0;
-  padding: 6px 18px 6px 10px;
+  margin: 8px -18px 8px 0;
+  padding: 5px 18px 5px 10px;
   color: #fff;
   background: #0755a6;
   border-radius: 4px 0 0 4px;
@@ -211,13 +214,13 @@
   display: flex;
   gap: 8px;
   margin: 0 -18px;
-  padding: 8px 10px;
+  padding: 6px 10px;
   border-top: 1px solid #e5ebf0;
 }
 
 .home-test-footer button {
   min-width: 0;
-  min-height: 40px;
+  min-height: 38px;
   flex: 1;
   display: flex;
   align-items: center;
@@ -230,7 +233,7 @@
   border-radius: 3px;
   cursor: pointer;
   font: inherit;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   transition: color 180ms ease, background 180ms ease;
 }

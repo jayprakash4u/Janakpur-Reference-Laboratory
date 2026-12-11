@@ -1,13 +1,13 @@
 .adminRoot {
-  --navy-950: #06233d;
-  --navy-900: #082c4d;
-  --navy-800: #10436d;
+  --navy-950: #102033;
+  --navy-900: #063b73;
+  --navy-800: #064889;
   --blue-700: #0755a6;
   --blue-50: #eef6ff;
-  --teal-600: #13a887;
-  --teal-50: #eaf8f4;
+  --teal-600: #0b67c2;
+  --teal-50: #eef6ff;
   --red-600: #d80d18;
-  --gold-600: #c18420;
+  --gold-600: #d80d18;
   --ink-900: #152b40;
   --ink-600: #617488;
   --ink-400: #8998a8;
@@ -17,7 +17,7 @@
   display: flex;
   color: var(--ink-900);
   background: #f4f7fb;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: "Comic Neue", "Noto Sans Devanagari Variable", system-ui, sans-serif;
   font-size: 13px;
   -webkit-font-smoothing: antialiased;
 }
@@ -44,7 +44,7 @@
   width: 30px;
   height: 30px;
   border: 3px solid #dce8f2;
-  border-top-color: #0c78a8;
+  border-top-color: #0755a6;
   border-radius: 50%;
   animation: spin 750ms linear infinite;
 }
@@ -69,26 +69,50 @@
 }
 
 .brand {
-  display: grid;
-  gap: 9px;
-  padding: 17px 7px 16px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 78px;
+  padding: 14px 7px;
   border-bottom: 1px solid rgb(255 255 255 / 10%);
 }
 
 .brandLogo {
+  width: 48px;
   height: 48px;
+  flex: 0 0 48px;
   display: grid;
   place-items: center;
-  padding: 3px 8px;
+  padding: 1px;
   overflow: hidden;
-  background: #fff;
-  border-radius: 6px;
 }
 
 .brandLogo img {
-  width: 100%;
-  height: 100%;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
+}
+
+.brandName {
+  display: grid;
+  gap: 0;
+  text-align: left;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.brandName strong {
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.brandName span {
+  margin-top: 3px;
+  color: #b9d4e9;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
 }
 
 .brandCaption {
@@ -169,8 +193,8 @@
 
 .navLinkActive {
   color: #fff;
-  background: #12466f;
-  border-left-color: #23c6a0;
+  background: #0755a6;
+  border-left-color: #d80d18;
 }
 
 .navLink svg {
@@ -181,7 +205,7 @@
 }
 
 .navLinkActive svg {
-  color: #75e0c3;
+  color: #fff;
 }
 
 .navLink > span {
@@ -217,8 +241,8 @@
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  color: #e5fbf4;
-  background: #1d7f79;
+  color: #fff;
+  background: #0755a6;
   border-radius: 50%;
   font-size: 12px;
   font-weight: 750;
@@ -327,9 +351,9 @@
 
 .previewPill {
   padding: 6px 9px;
-  color: #8a5e12;
-  background: #fff6df;
-  border: 1px solid #f1dfb2;
+  color: #0755a6;
+  background: #eef6ff;
+  border: 1px solid #cfe1f2;
   border-radius: 4px;
   font-size: 9px;
   font-weight: 750;
@@ -347,8 +371,8 @@
 .avatarSmall {
   width: 29px;
   height: 29px;
-  color: #075a50;
-  background: #d7f2eb;
+  color: #0755a6;
+  background: #eef6ff;
   font-size: 11px;
 }
 
@@ -469,8 +493,8 @@
   gap: 12px;
   margin-bottom: 18px;
   padding: 13px 15px;
-  background: #fffaf0;
-  border: 1px solid #f2e3bf;
+  background: #eef6ff;
+  border: 1px solid #cfe1f2;
   border-radius: 6px;
 }
 
@@ -480,8 +504,8 @@
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  color: #9b6b16;
-  background: #fff2d1;
+  color: #0755a6;
+  background: #d9ebff;
   border-radius: 5px;
 }
 
@@ -492,20 +516,20 @@
 
 .prototypeBanner strong {
   display: block;
-  color: #60491b;
+  color: #063b73;
   font-size: 11px;
 }
 
 .prototypeBanner p {
   margin: 3px 0 0;
-  color: #7d6c4a;
+  color: #526173;
   font-size: 10px;
   line-height: 1.45;
 }
 
 .bannerTag {
   margin-left: auto;
-  color: #9b6b16;
+  color: #0755a6;
   font-size: 8px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -615,8 +639,8 @@
   background: #fff0ef;
 }
 .statGold {
-  color: #a87516;
-  background: #fff6e2;
+  color: #063b73;
+  background: #eef2f6;
 }
 
 .statValue {
@@ -1110,6 +1134,30 @@
   white-space: nowrap;
 }
 
+.homeVisibilityCheck {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #617488;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.homeVisibilityCheck input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #0755a6;
+  cursor: pointer;
+}
+
+.homeVisibilityCheck:has(input:checked) {
+  color: #0755a6;
+}
+
 .priceText {
   color: #294c69;
   font-size: 10px;
@@ -1506,6 +1554,776 @@
   grid-column: 1 / -1;
 }
 
+/* Premium admin workspace refresh */
+.adminRoot {
+  background: #f4f7fa;
+}
+
+.pageContent {
+  padding-top: 36px;
+}
+
+.pageHeading {
+  margin-bottom: 26px;
+}
+
+.pageHeading .eyebrow {
+  margin-bottom: 10px;
+  color: #0755a6;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+
+.pageHeading h1 {
+  font-size: clamp(30px, 2.8vw, 40px);
+  font-weight: 720;
+}
+
+.pageHeading p {
+  max-width: 640px;
+  margin-top: 9px;
+  font-size: 15px;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 44px;
+  padding-inline: 18px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.prototypeBanner {
+  min-height: 72px;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border-color: #d8e6ea;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(18 50 72 / 4%);
+}
+
+.prototypeBanner strong {
+  font-size: 14px;
+}
+
+.prototypeBanner p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.bannerTag {
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.statsGrid {
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.statCard,
+.panel,
+.quickPanel {
+  border: 1px solid #e1e8ee;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(20 48 68 / 5%);
+}
+
+.statCard {
+  min-height: 150px;
+  padding: 20px;
+}
+
+.statTop > span:first-child {
+  color: #62778a;
+  font-size: 13px;
+}
+
+.statValue {
+  margin-top: 14px;
+  font-size: 36px;
+}
+
+.statCaption {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.overviewGrid {
+  gap: 18px;
+}
+
+.panelHeading {
+  min-height: 78px;
+  padding: 16px 20px;
+}
+
+.panelHeading h2,
+.quickPanel h2 {
+  font-size: 18px;
+}
+
+.panelHeading p,
+.quickPanel > p {
+  font-size: 13px;
+}
+
+.textButton {
+  font-size: 13px;
+}
+
+.recentRow {
+  min-height: 76px;
+  padding: 12px 6px;
+}
+
+.recentText strong,
+.quickLinks strong {
+  font-size: 14px;
+}
+
+.recentText small,
+.quickLinks small,
+.quickFootnote {
+  font-size: 12px;
+}
+
+.quickPanel {
+  padding: 22px 20px 18px;
+}
+
+.listToolbar,
+.catalogueToolbar {
+  min-height: 82px;
+  padding: 15px 20px;
+  background: #fff;
+}
+
+.catalogueToolbar {
+  align-items: center;
+}
+
+.tableToolbarIntro {
+  min-width: 160px;
+  display: grid;
+  gap: 4px;
+}
+
+.tableToolbarIntro strong {
+  color: #263f55;
+  font-size: 15px;
+}
+
+.tableToolbarIntro span {
+  color: #8191a0;
+  font-size: 12px;
+}
+
+.tableToolbarActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.filterTabs {
+  gap: 6px;
+}
+
+.filterTabs button {
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.filterTabs button span {
+  font-size: 11px;
+}
+
+.searchBox {
+  width: min(290px, 100%);
+  min-height: 42px;
+  padding: 0 13px;
+  border-radius: 8px;
+}
+
+.searchBox input {
+  height: 40px;
+  font-size: 14px;
+}
+
+.tableFilter select,
+.tableControls select {
+  height: 42px;
+  padding: 0 34px 0 12px;
+  color: #425a6f;
+  background: #fff;
+  border: 1px solid #dce5ec;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.exportButton {
+  min-height: 42px;
+  padding: 0 14px;
+  color: #0755a6;
+  background: #eef6ff;
+  border: 1px solid #cfe1f2;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.exportButton:hover {
+  background: #e3f1f7;
+}
+
+.exportButton:disabled {
+  opacity: 0.45;
+}
+
+.tableScroll {
+  max-height: 620px;
+}
+
+.dataTable th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  height: 48px;
+  padding: 0 18px;
+  color: #64798b;
+  background: #f5f8fa;
+  font-size: 11px;
+  letter-spacing: 0.065em;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.sortButton span {
+  color: #8aa0b2;
+  font-size: 13px;
+}
+
+.dataTable td {
+  min-height: 68px;
+  padding: 13px 18px;
+  border-bottom-color: #e8eef2;
+  font-size: 13px;
+}
+
+.dataTable tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.dataTable tbody tr:hover {
+  background: #eef6fa;
+}
+
+.tablePrimary {
+  color: #233e55;
+  font-size: 14px;
+}
+
+.tableSecondary {
+  margin-top: 5px;
+  color: #73879a;
+  font-size: 12px;
+}
+
+.tableDate,
+.priceText {
+  font-size: 13px;
+}
+
+.categoryPill {
+  padding: 6px 10px;
+  color: #476479;
+  background: #eaf1f5;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.statusSelect {
+  min-height: 34px;
+  max-width: 145px;
+  padding: 0 28px 0 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.viewButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+}
+
+.deleteButton {
+  min-height: 36px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.tableFooter {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 18px;
+  color: #6f8293;
+  background: #fff;
+  font-size: 12px;
+}
+
+.tableControls,
+.tableControls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tableControls select {
+  width: 68px;
+  height: 34px;
+  padding: 0 8px;
+}
+
+.tableControls button {
+  min-height: 34px;
+  padding: 0 11px;
+  color: #31536d;
+  background: #f7f9fb;
+  border: 1px solid #dce5ec;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.tableControls button:hover:not(:disabled) {
+  color: #0755a6;
+  background: #eef6ff;
+}
+
+.tableControls button:disabled {
+  opacity: 0.4;
+}
+
+.homeSectionList {
+  padding: 8px 18px;
+}
+
+.homeSectionRow {
+  min-height: 96px;
+  margin: 8px 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #e6edf2;
+  border-radius: 9px;
+}
+
+.homeSectionRow:nth-child(even) {
+  background: #f8fafc;
+}
+
+.homeSectionInfo > strong {
+  font-size: 14px;
+}
+
+.homeSectionInfo > p {
+  font-size: 12px;
+}
+
+/* Compact enterprise data-table treatment */
+.dataPanel {
+  background: #fff;
+  border: 1px solid #cfdbe3;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgb(20 48 68 / 3%);
+}
+
+.listToolbar,
+.catalogueToolbar {
+  min-height: 52px;
+  padding: 8px 12px;
+  background: #fff;
+  border-bottom: 1px solid #cfdbe3;
+}
+
+.tableToolbarIntro {
+  gap: 2px;
+}
+
+.tableToolbarIntro strong {
+  font-size: 13px;
+}
+
+.tableToolbarIntro span {
+  font-size: 11px;
+}
+
+.tableToolbarActions {
+  gap: 8px;
+}
+
+.tableToolbarLeft,
+.entriesControl,
+.inlineFilter {
+  display: flex;
+  align-items: center;
+}
+
+.tableToolbarLeft {
+  min-width: 0;
+  gap: 12px;
+}
+
+.entriesControl,
+.inlineFilter {
+  gap: 7px;
+  color: #3e5664;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.entriesControl + .inlineFilter {
+  padding-left: 14px;
+  border-left: 1px solid #d8e2e7;
+}
+
+.compactFilterPills {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 12px;
+  overflow-x: auto;
+  border-left: 1px solid #d8e2e7;
+}
+
+.compactFilterPills button {
+  min-height: 28px;
+  padding: 0 10px;
+  color: #26435a;
+  background: #fff;
+  border: 1px solid #b9d0e1;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.compactFilterPills button:hover {
+  background: #f3f7fa;
+}
+
+.compactFilterPills .compactFilterActive {
+  color: #fff;
+  background: #0755a6;
+  border-color: #0755a6;
+}
+
+.searchControl {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #314a5e;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.entriesControl select,
+.inlineFilter select {
+  height: 34px;
+  padding: 0 30px 0 10px;
+  color: #243f50;
+  background-color: #fff;
+  border: 1px solid #cbd8df;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.entriesControl select {
+  width: 58px;
+  padding-right: 8px;
+}
+
+.inlineFilter select {
+  min-width: 118px;
+}
+
+.homepageFilter {
+  color: #3e5664;
+}
+
+.entriesControl + .homepageFilter {
+  padding-left: 14px;
+  border-left: 1px solid #d8e2e7;
+}
+
+.homepageFilter select {
+  min-width: 132px;
+}
+
+.filterTabs button {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.searchBox,
+.tableFilter select,
+.exportButton {
+  min-height: 36px;
+  height: 36px;
+  border-color: #cad8df;
+  border-radius: 4px;
+}
+
+.searchBox {
+  width: min(225px, 100%);
+}
+
+.searchBox input {
+  height: 34px;
+  font-size: 12px;
+}
+
+.tableFilter select {
+  height: 36px;
+  font-size: 12px;
+}
+
+.exportButton {
+  padding-inline: 11px;
+  font-size: 12px;
+}
+
+.tableScroll {
+  max-height: 650px;
+  border-bottom: 1px solid #d8e2e7;
+}
+
+.dataTable {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.dataTable th {
+  height: 38px;
+  padding: 0 10px;
+  color: #26374a;
+  background: #eef2f6;
+  border-right: 1px solid #dce3ea;
+  border-bottom: 1px solid #cbd7e3;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+}
+
+.dataTable th:last-child,
+.dataTable td:last-child {
+  border-right: 0;
+}
+
+.dataTable td {
+  min-height: 54px;
+  padding: 9px 10px;
+  color: #334b5e;
+  background: #fff;
+  border-right: 1px solid #e3e9ef;
+  border-bottom: 1px solid #e3e9ef;
+  font-size: 12px;
+}
+
+.dataTable tbody tr:nth-child(even) td {
+  background: #f7f9fb;
+}
+
+.dataTable tbody tr:hover td {
+  background: #eef6ff;
+}
+
+.sortButton {
+  gap: 5px;
+  padding: 6px 0;
+}
+
+.sortButton span {
+  font-size: 11px;
+}
+
+.rowNumberCell {
+  width: 42px;
+  color: #5e747f !important;
+  text-align: center;
+}
+
+.tablePrimary {
+  color: #102033;
+  font-size: 12px;
+}
+
+.tableSecondary {
+  margin-top: 3px;
+  color: #78909b;
+  font-size: 10px;
+}
+
+.tableDate,
+.priceText {
+  font-size: 12px;
+}
+
+.categoryPill {
+  padding: 4px 7px;
+  color: #185e9e;
+  background: #edf5ff;
+  border: 1px solid #c9ddf4;
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+.statusSelect {
+  min-height: 28px;
+  max-width: 125px;
+  border-radius: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.viewButton {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border-color: transparent;
+  border-radius: 3px;
+}
+
+.deleteButton {
+  min-height: 30px;
+  padding-inline: 7px;
+  background: transparent;
+  border-color: transparent;
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+.rowActions {
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.tableFooter {
+  min-height: 50px;
+  padding: 8px 12px;
+  background: #fff;
+  border-top: 0;
+  font-size: 11px;
+}
+
+.tableControls {
+  gap: 5px;
+}
+
+.tableControls label {
+  margin-right: 7px;
+}
+
+.tableControls select {
+  width: 58px;
+  height: 30px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.tableControls button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0 8px;
+  background: #fff;
+  border-color: #d8e2de;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.tableControls .pageButtonActive {
+  color: #fff;
+  background: #0755a6;
+  border-color: #0755a6;
+}
+
+@media (max-width: 1100px) {
+  .listToolbar,
+  .catalogueToolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tableToolbarActions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .tableToolbarLeft {
+    flex-wrap: wrap;
+  }
+
+  .tableToolbarActions .searchBox {
+    flex: 1 1 220px;
+  }
+
+  .tableFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 620px) {
+  .tableToolbarActions > * {
+    width: 100%;
+  }
+
+  .tableFilter select,
+  .exportButton {
+    width: 100%;
+  }
+
+  .tableControls {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .tableToolbarLeft,
+  .entriesControl,
+  .inlineFilter {
+    width: 100%;
+  }
+
+  .entriesControl + .inlineFilter {
+    padding-top: 8px;
+    padding-left: 0;
+    border-top: 1px solid #d8e2e7;
+    border-left: 0;
+  }
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -1526,78 +2344,141 @@
 .loginPage {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(360px, 0.92fr) minmax(440px, 1.08fr);
+  grid-template-columns: minmax(360px, 0.94fr) minmax(440px, 1.06fr);
   color: #1a3045;
-  background: #f5f8fb;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: #f3f7fa;
+  font-family: "Comic Neue", "Noto Sans Devanagari Variable", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 .loginStory {
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 35px clamp(28px, 6vw, 86px) 25px;
+  padding: 48px clamp(44px, 6vw, 96px) 36px;
+  overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(circle at 85% 20%, rgb(47 167 181 / 24%), transparent 34%),
-    linear-gradient(145deg, #082947 0%, #0b3e65 58%, #0b536f 100%);
+    radial-gradient(circle at 78% 18%, rgb(11 103 194 / 28%), transparent 30%),
+    radial-gradient(circle at 10% 92%, rgb(216 13 24 / 18%), transparent 32%),
+    linear-gradient(145deg, #102033 0%, #063b73 58%, #0755a6 100%);
+}
+
+.loginStory::after {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  right: -180px;
+  bottom: 9%;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 70px rgb(255 255 255 / 2.5%),
+    0 0 0 140px rgb(255 255 255 / 1.5%);
+  content: "";
+  pointer-events: none;
 }
 
 .loginBrand {
+  position: relative;
+  z-index: 1;
   width: fit-content;
   display: flex;
   align-items: center;
-  padding: 7px 12px;
-  background: #fff;
-  border-radius: 6px;
+  gap: 14px;
+  color: #fff;
 }
 
 .loginBrand img {
-  width: 136px;
-  height: auto;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
 }
 
+.loginBrand span {
+  max-width: 190px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
 .loginStoryCopy {
-  max-width: 430px;
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
   margin: auto 0;
   padding: 60px 0;
 }
 
 .loginStoryCopy .eyebrow {
-  color: #82d9c9;
+  display: block;
+  margin-bottom: 20px;
+  color: #d9ebff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
 }
 
 .loginStoryCopy h1 {
   margin: 0;
-  font-size: clamp(34px, 4vw, 50px);
+  font-size: clamp(42px, 4.2vw, 64px);
   font-weight: 650;
-  letter-spacing: -0.045em;
-  line-height: 1.1;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
 }
 
 .loginStoryCopy p {
-  max-width: 370px;
-  margin: 18px 0 0;
-  color: #c2d6e5;
+  max-width: 455px;
+  margin: 24px 0 0;
+  color: #c5d9e7;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.loginTrust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 34px;
+}
+
+.loginTrust span {
+  position: relative;
+  padding-left: 17px;
+  color: #e1edf4;
   font-size: 13px;
-  line-height: 1.75;
+  font-weight: 600;
+}
+
+.loginTrust span::before {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: 5px;
+  left: 0;
+  background: #d80d18;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgb(61 210 174 / 12%);
+  content: "";
 }
 
 .loginStoryFooter {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #aac3d5;
-  font-size: 10px;
+  color: #b4cbd9;
+  font-size: 13px;
 }
 
 .loginStoryFooter span {
   width: 7px;
   height: 7px;
-  background: #27c4a0;
+  background: #d80d18;
   border-radius: 50%;
 }
 
@@ -1608,90 +2489,110 @@
 .loginMain {
   display: grid;
   place-items: center;
-  padding: 38px;
+  padding: 56px;
+  background:
+    linear-gradient(rgb(255 255 255 / 48%), rgb(255 255 255 / 48%)),
+    radial-gradient(circle at 82% 12%, #eef6ff, transparent 32%);
 }
 
 .loginCard {
-  width: min(100%, 420px);
-  padding: 40px 38px;
+  width: min(100%, 460px);
+  padding: 48px;
   background: #fff;
-  border: 1px solid #e6ecf1;
-  border-radius: 9px;
-  box-shadow: 0 18px 50px rgb(21 46 69 / 7%);
+  border: 1px solid #dde7ee;
+  border-radius: 18px;
+  box-shadow:
+    0 32px 80px rgb(16 46 70 / 10%),
+    0 2px 8px rgb(16 46 70 / 4%);
 }
 
-.prototypeLabel {
-  width: fit-content;
-  margin-bottom: 27px;
-  padding: 6px 9px;
-  color: #8a5e12;
-  background: #fff6df;
-  border: 1px solid #f1dfb2;
-  border-radius: 4px;
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.loginCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 38px;
+  color: #537086;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.loginSecureIcon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: #0755a6;
+  background: #eef6ff;
+  border-radius: 9px;
+}
+
+.loginSecureIcon svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 .loginEyebrow {
-  margin-bottom: 9px;
-  color: #0d8c78;
+  display: block;
+  margin-bottom: 12px;
+  color: #0755a6;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
 }
 
 .loginCard h2 {
   margin: 0;
   color: #17344e;
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-size: 34px;
+  font-weight: 720;
+  letter-spacing: -0.045em;
 }
 
 .loginDescription {
-  margin: 8px 0 20px;
+  margin: 12px 0 30px;
   color: #718295;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.prototypeNotice {
-  margin-bottom: 21px;
-  padding: 11px 12px;
-  color: #765d2c;
-  background: #fffaf0;
-  border-left: 3px solid #d5a444;
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .loginForm {
   display: grid;
-  gap: 15px;
+  gap: 20px;
 }
 
 .loginForm label {
   display: grid;
-  gap: 7px;
+  gap: 9px;
   color: #40576c;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 650;
 }
 
 .loginForm input {
   width: 100%;
-  height: 43px;
-  padding: 0 12px;
+  height: 52px;
+  padding: 0 15px;
   color: #253d53;
   background: #fff;
   border: 1px solid #dce4eb;
-  border-radius: 4px;
+  border-radius: 9px;
   outline: 0;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .loginForm input:focus {
-  border-color: #448abe;
+  border-color: #0755a6;
+  outline: 0;
   box-shadow: none;
+}
+
+.loginForm input:focus-visible {
+  outline: 0;
+  outline-offset: 0;
 }
 
 .loginForm input::placeholder {
@@ -1699,14 +2600,52 @@
   font-weight: 400;
 }
 
+.passwordField {
+  position: relative;
+  display: block;
+}
+
+.passwordField input {
+  padding-right: 52px;
+}
+
+.passwordToggle {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #70869a;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+}
+
+.passwordToggle:hover {
+  color: #0755a6;
+  background: #eef6ff;
+}
+
+.passwordToggle svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
 .loginForm > button {
-  min-height: 44px;
-  margin-top: 3px;
+  min-height: 52px;
+  margin-top: 4px;
   color: #fff;
   background: #0755a6;
   border: 1px solid #0755a6;
-  border-radius: 4px;
-  font-size: 11px;
+  border-radius: 9px;
+  font-size: 15px;
   font-weight: 700;
   transition: background 140ms ease;
 }
@@ -1715,19 +2654,38 @@
   background: #064889;
 }
 
+.loginForm > button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
 .loginError {
   margin: 0;
   color: #a1333b;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
 .backToSite {
-  display: inline-block;
-  margin-top: 24px;
+  color: #0755a6;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.loginCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 30px;
+  padding-top: 22px;
+  color: #8393a1;
+  border-top: 1px solid #e8edf1;
+  font-size: 12px;
+}
+
+.backToSite {
   color: #61788d;
-  font-size: 10px;
-  font-weight: 650;
 }
 
 .backToSite:hover {
@@ -1870,7 +2828,7 @@
   .listToolbar,
   .catalogueToolbar {
     align-items: stretch;
-    flex-direction: column-reverse;
+    flex-direction: column;
     gap: 10px;
     padding: 11px;
   }
@@ -1917,11 +2875,12 @@
   }
 
   .loginBrand {
-    padding: 5px 9px;
+    gap: 8px;
   }
 
   .loginBrand img {
-    width: 118px;
+    width: 42px;
+    height: 42px;
   }
 
   .loginStoryCopy {

@@ -3,29 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { packages } from "@/app/packages/package-data";
+import type { AdminPackage } from "@/app/admin/admin-data";
 import { AppointmentBookingButton } from "@/components/booking/appointment-booking";
 import { ItemDetailsButton } from "@/components/details/item-details-button";
 
-const featuredPackageDetails = [
-  { id: "full-body" },
-  { id: "diabetes" },
-  { id: "heart" },
-  { id: "women" },
-] as const;
-
-function getPackage(id: (typeof featuredPackageDetails)[number]["id"]) {
-  const pkg = packages.find((item) => item.id === id);
-  if (!pkg) throw new Error(`Homepage package is missing for "${id}".`);
-  return pkg;
-}
-
-const featuredPackages = featuredPackageDetails.map((details) => ({
-  ...getPackage(details.id),
-  ...details,
-}));
-
-export function PopularPackages() {
+export function PopularPackages({ packages }: { packages: AdminPackage[] }) {
   const carouselRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -100,7 +82,7 @@ export function PopularPackages() {
 
           <div className="home-featured-packages" role="region" aria-label="Featured health packages" aria-roledescription="carousel" ref={carouselRef}>
             <div className="home-featured-package-track" role="group" aria-label="Featured packages; scroll horizontally to explore" tabIndex={0} ref={trackRef}>
-              {featuredPackages.map((pkg) => (
+              {packages.map((pkg) => (
                 <article key={pkg.id} className="home-featured-package" role="group" aria-roledescription="slide" aria-label={`${pkg.name} package`}>
                   <div className="home-featured-package-heading">
                     <h3>{pkg.name}</h3>

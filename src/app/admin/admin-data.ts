@@ -31,6 +31,7 @@ export type AdminTest = {
   gender: string;
   price: string;
   time: string;
+  showOnHome: boolean;
 };
 
 export type AdminPackage = {
@@ -41,6 +42,7 @@ export type AdminPackage = {
   price: string;
   discountPrice: string;
   features: string[];
+  showOnHome: boolean;
 };
 
 export type AdminService = ServiceItem;
@@ -89,11 +91,15 @@ export const initialAdminData: AdminData = {
   tests: tests.map((test) => ({
     id: test.code.toLowerCase(),
     ...test,
+    showOnHome: true,
   })),
   packages: packages.map((healthPackage) => ({
     ...healthPackage,
     features: [...healthPackage.features],
     discountPrice: healthPackage.discountPrice ?? "",
+    showOnHome: ["full-body", "diabetes", "heart", "women"].includes(
+      healthPackage.id,
+    ),
   })),
   services: services.map((service) => ({ ...service })),
   homeSections: [
@@ -244,7 +250,8 @@ function isAdminTest(value: unknown): value is AdminTest {
     typeof value.sampleType === "string" &&
     typeof value.gender === "string" &&
     typeof value.price === "string" &&
-    typeof value.time === "string"
+    typeof value.time === "string" &&
+    (value.showOnHome === undefined || typeof value.showOnHome === "boolean")
   );
 }
 
@@ -258,7 +265,8 @@ function isAdminPackage(value: unknown): value is AdminPackage {
     typeof value.price === "string" &&
     typeof value.discountPrice === "string" &&
     Array.isArray(value.features) &&
-    value.features.every((feature) => typeof feature === "string")
+    value.features.every((feature) => typeof feature === "string") &&
+    (value.showOnHome === undefined || typeof value.showOnHome === "boolean")
   );
 }
 
@@ -351,6 +359,22 @@ export function normalizeAdminData(value: unknown): AdminData | null {
   if (!isAdminDataCore(value)) return null;
   const normalized = {
     ...value,
+    tests: value.tests.map((test) => ({
+      ...test,
+      showOnHome:
+        test.showOnHome ??
+        tests.some((homepageTest) =>
+          homepageTest.code.toLowerCase() === test.id,
+        ),
+    })),
+    packages: value.packages.map((healthPackage) => ({
+      ...healthPackage,
+      showOnHome:
+        healthPackage.showOnHome ??
+        ["full-body", "diabetes", "heart", "women"].includes(
+          healthPackage.id,
+        ),
+    })),
     services: value.services ?? initialAdminData.services,
     homeSections: value.homeSections ?? initialAdminData.homeSections,
   };

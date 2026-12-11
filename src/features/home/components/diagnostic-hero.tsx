@@ -46,10 +46,10 @@ const slides = [
     kicker: "Secure digital report access",
     title: "From sample to report,",
     accent: "handled with precision.",
-    description: "Access available laboratory reports securely and contact JRL whenever you need assistance.",
+    description: "Contact JRL for help accessing your available laboratory reports.",
     image: "/images/jrl-hero-digital-reports.png",
     alt: "Laboratory professional reviewing diagnostic results on a tablet",
-    primary: { label: "Access reports", href: "/reports", icon: "file" },
+    primary: { label: "Get report help", href: "/contact", icon: "file" },
     secondary: { label: "Find a test", href: "/tests", icon: "search" },
     cardEyebrow: "Secure report access",
     cardTitle: "Results when available",
@@ -59,7 +59,7 @@ const slides = [
 const patientActions = [
   { icon: "search", eyebrow: "Explore services", title: "Find a test", description: "View tests, prices and preparation details.", href: "/tests" },
   { icon: "home", eyebrow: "At your convenience", title: "Home collection", description: "Request sample collection at your location.", href: "/home-collection" },
-  { icon: "file", eyebrow: "Private and secure", title: "Access reports", description: "Open your available laboratory reports.", href: "/reports" },
+  { icon: "file", eyebrow: "Need assistance?", title: "Report access help", description: "Contact JRL for help accessing available reports.", href: "/contact" },
   { icon: "phone", eyebrow: "Need guidance?", title: "Talk to JRL", description: "Call our laboratory team for assistance.", href: "tel:+97741523450" },
 ] as const;
 

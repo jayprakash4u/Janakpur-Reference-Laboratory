@@ -127,7 +127,7 @@
 .patient-testimonial-label {
   margin: 23px 26px 13px;
   color: #0755a6;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -138,7 +138,7 @@
   margin: 0;
   padding: 0 26px 24px;
   color: #526173;
-  font-size: 14px;
+  font-size: 16px;
   font-style: italic;
   line-height: 1.7;
 }
@@ -179,7 +179,7 @@
 
 .patient-testimonial-attribution small {
   color: #68788a;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 @media (max-width: 900px) {

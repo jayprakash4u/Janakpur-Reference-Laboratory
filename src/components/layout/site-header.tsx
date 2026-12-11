@@ -52,7 +52,7 @@ export function SiteHeader() {
       <div className="main-header">
         <div className="site-container main-header-inner">
           <Link href="/" className="brand" aria-label="Janaki Reference Laboratory home">
-            <Image src="/brand/jrl-logo.png" alt="" width={180} height={126} priority className="brand-logo" />
+            <Image src="/brand/jrl-mark.png" alt="" width={512} height={512} priority className="brand-logo" />
             <span className="brand-copy">
               <strong><span>Janaki Reference</span><span>Laboratory</span></strong>
               <small>Janakpur, Nepal</small>
@@ -70,8 +70,8 @@ export function SiteHeader() {
 
           <form className="header-search" action="/tests" role="search">
             <Icon name="search" />
-            <label htmlFor="header-test-search" className="sr-only">Search tests and health packages</label>
-            <input id="header-test-search" name="q" type="search" placeholder="Search tests, packages or health concerns" />
+            <label htmlFor="header-test-search" className="sr-only">Search tests by name or code</label>
+            <input id="header-test-search" name="q" type="search" placeholder="Search tests by name or code" />
             <button type="submit">Search</button>
           </form>
 
@@ -100,7 +100,7 @@ export function SiteHeader() {
           </nav>
           <div className="service-actions">
             <Link href="/home-collection" className="service-action"><Icon name="map" /><span><small>At your doorstep</small>Home collection</span></Link>
-            <Link href="/reports" className="service-action service-action-strong"><Icon name="file" /><span><small>Secure access</small>View reports</span></Link>
+            <Link href="/contact" className="service-action service-action-strong"><Icon name="file" /><span><small>Report assistance</small>Contact JRL</span></Link>
           </div>
         </div>
       </div>
@@ -109,8 +109,8 @@ export function SiteHeader() {
         <nav className="mobile-nav site-container" aria-label="Mobile navigation">
           <form className="mobile-search" action="/tests" role="search">
             <Icon name="search" />
-            <label htmlFor="mobile-test-search" className="sr-only">Search tests and health packages</label>
-            <input id="mobile-test-search" name="q" type="search" placeholder="Search tests and packages" />
+            <label htmlFor="mobile-test-search" className="sr-only">Search tests by name or code</label>
+            <input id="mobile-test-search" name="q" type="search" placeholder="Search tests by name or code" />
           </form>
           <div className="mobile-nav-links">
             {primaryNavigation.map((item) => {
@@ -130,7 +130,7 @@ export function SiteHeader() {
               <a href="tel:+97741523450"><Icon name="phone" />041-523450</a>
               <a href="https://wa.me/9779808963310" target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp · 980-8963310</a>
             </div>
-            <div className="mobile-actions"><Link href="/reports" className="button button-secondary">View reports</Link><Link href="/tests" className="button button-primary">Book a test</Link></div>
+            <div className="mobile-actions"><Link href="/contact" className="button button-secondary">Report assistance</Link><Link href="/tests" className="button button-primary">Book a test</Link></div>
           </aside>
         </nav>
       </div>

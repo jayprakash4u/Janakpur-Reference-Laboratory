@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdminPanel } from "./admin-panel";
 
 export const metadata: Metadata = {
-  title: "Admin preview",
+  title: "Admin workspace",
   robots: { index: false, follow: false },
 };
 

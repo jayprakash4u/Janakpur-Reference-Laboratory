@@ -13,7 +13,6 @@ import {
 import {
   initialAdminData,
   normalizeAdminData,
-  previewDataKey,
   previewSessionKey,
   type AdminData,
   type AdminHomeSection,
@@ -188,7 +187,7 @@ const sectionContent: Record<
   homePage: {
     title: "Homepage sections",
     subtitle:
-      "Adjust section copy, visibility, and order for the home page preview.",
+      "Adjust section copy, visibility, and order for the website home page.",
   },
 };
 
@@ -275,36 +274,6 @@ function categoryLabel(category: string) {
   return labels[category] ?? category;
 }
 
-function readPreviewData(): { data: AdminData; notice: Notice | null } {
-  if (typeof window === "undefined") {
-    return { data: initialAdminData, notice: null };
-  }
-
-  try {
-    const savedData = localStorage.getItem(previewDataKey);
-    if (!savedData) {
-      return { data: initialAdminData, notice: null };
-    }
-
-    const parsed = normalizeAdminData(JSON.parse(savedData));
-    if (!parsed) {
-      throw new Error(
-        "The saved preview data does not match the current format.",
-      );
-    }
-    return { data: parsed, notice: null };
-  } catch (error) {
-    console.error("Could not load admin preview data.", error);
-    return {
-      data: initialAdminData,
-      notice: {
-        tone: "error",
-        text: "Saved preview data could not be loaded. The original sample data is shown.",
-      },
-    };
-  }
-}
-
 function subscribeToPreviewSession(onChange: () => void) {
   window.addEventListener("storage", onChange);
   return () => window.removeEventListener("storage", onChange);
@@ -352,6 +321,7 @@ function TestEditor({
       gender,
       price: price.trim(),
       time: time.trim(),
+      showOnHome: item?.showOnHome ?? false,
     });
   }
 
@@ -464,6 +434,7 @@ function PackageEditor({
         .split("\n")
         .map((feature) => feature.trim())
         .filter(Boolean),
+      showOnHome: item?.showOnHome ?? false,
     });
   }
 
@@ -765,7 +736,7 @@ function EditorDialog({
       >
         <header className={styles.dialogHeader}>
           <div>
-            <span className={styles.eyebrow}>Catalogue preview</span>
+            <span className={styles.eyebrow}>Catalogue editor</span>
             <h2 id="admin-editor-title">{title}</h2>
           </div>
           <button
@@ -788,7 +759,7 @@ function EditorDialog({
               Cancel
             </button>
             <button className={styles.primaryButton} type="submit">
-              Save preview
+              Save changes
             </button>
           </footer>
         </form>
@@ -799,20 +770,20 @@ function EditorDialog({
 
 export function AdminPanel() {
   const router = useRouter();
-  const [previewState] = useState(readPreviewData);
   const hasPreviewSession = useSyncExternalStore(
     subscribeToPreviewSession,
     getPreviewSessionSnapshot,
     getServerPreviewSessionSnapshot,
   );
   const [section, setSection] = useState<AdminSection>("overview");
-  const [data, setData] = useState<AdminData>(previewState.data);
+  const [data, setData] = useState<AdminData>(initialAdminData);
+  const [dataLoading, setDataLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<RequestStatus | "All">(
     "All",
   );
-  const [notice, setNotice] = useState<Notice | null>(previewState.notice);
+  const [notice, setNotice] = useState<Notice | null>(null);
   const [editor, setEditor] = useState<EditorState | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(
@@ -822,7 +793,29 @@ export function AdminPanel() {
   useEffect(() => {
     if (hasPreviewSession === false) {
       router.replace("/admin/login");
+      return;
     }
+    if (hasPreviewSession !== true) return;
+
+    let cancelled = false;
+    async function loadData() {
+      try {
+        const response = await fetch("/api/admin/data", { cache: "no-store" });
+        if (!response.ok) throw new Error("Database request failed.");
+        const loaded = normalizeAdminData(await response.json());
+        if (!loaded) throw new Error("Database returned invalid admin data.");
+        if (!cancelled) setData(loaded);
+      } catch (error) {
+        console.error("Could not load admin data.", error);
+        if (!cancelled) {
+          setNotice({ tone: "error", text: "Could not load admin data from the database." });
+        }
+      } finally {
+        if (!cancelled) setDataLoading(false);
+      }
+    }
+    void loadData();
+    return () => { cancelled = true; };
   }, [hasPreviewSession, router]);
 
   const activeRequests = data.requests.filter(
@@ -865,35 +858,40 @@ export function AdminPanel() {
   const selectedRequest =
     data.requests.find((request) => request.id === selectedRequestId) ?? null;
 
-  function persist(nextData: AdminData, message: string) {
+  async function persist(nextData: AdminData, message: string) {
     try {
-      localStorage.setItem(previewDataKey, JSON.stringify(nextData));
+      const response = await fetch("/api/admin/data", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nextData),
+      });
+      if (!response.ok) throw new Error("Database save failed.");
       setData(nextData);
       setNotice({ tone: "success", text: message });
       return true;
     } catch (error) {
-      console.error("Could not save admin preview data.", error);
+      console.error("Could not save admin data.", error);
       setNotice({
         tone: "error",
-        text: "This browser could not save the change. Check storage settings and try again.",
+        text: "The database could not save this change. Please try again.",
       });
       return false;
     }
   }
 
-  function changeRequestStatus(requestId: string, status: RequestStatus) {
-    persist(
+  async function changeRequestStatus(requestId: string, status: RequestStatus) {
+    await persist(
       {
         ...data,
         requests: data.requests.map((request) =>
           request.id === requestId ? { ...request, status } : request,
         ),
       },
-      "Request status saved in this browser.",
+      "Request status saved to the database.",
     );
   }
 
-  function saveTest(test: AdminTest) {
+  async function saveTest(test: AdminTest) {
     const exists = data.tests.some((existing) => existing.id === test.id);
     const nextTests = exists
       ? data.tests.map((existing) =>
@@ -902,16 +900,16 @@ export function AdminPanel() {
       : [test, ...data.tests];
 
     if (
-      persist(
+      await persist(
         { ...data, tests: nextTests },
-        "Test saved to this browser’s preview.",
+        "Test saved to the database.",
       )
     ) {
       setEditor(null);
     }
   }
 
-  function savePackage(healthPackage: AdminPackage) {
+  async function savePackage(healthPackage: AdminPackage) {
     const exists = data.packages.some(
       (existing) => existing.id === healthPackage.id,
     );
@@ -922,16 +920,44 @@ export function AdminPanel() {
       : [healthPackage, ...data.packages];
 
     if (
-      persist(
+      await persist(
         { ...data, packages: nextPackages },
-        "Package saved to this browser’s preview.",
+        "Package saved to the database.",
       )
     ) {
       setEditor(null);
     }
   }
 
-  function saveService(service: AdminService) {
+  async function toggleTestOnHome(testId: string) {
+    await persist(
+      {
+        ...data,
+        tests: data.tests.map((test) =>
+          test.id === testId
+            ? { ...test, showOnHome: !test.showOnHome }
+            : test,
+        ),
+      },
+      "Homepage test visibility saved.",
+    );
+  }
+
+  async function togglePackageOnHome(packageId: string) {
+    await persist(
+      {
+        ...data,
+        packages: data.packages.map((healthPackage) =>
+          healthPackage.id === packageId
+            ? { ...healthPackage, showOnHome: !healthPackage.showOnHome }
+            : healthPackage,
+        ),
+      },
+      "Homepage package visibility saved.",
+    );
+  }
+
+  async function saveService(service: AdminService) {
     const exists = data.services.some((existing) => existing.id === service.id);
     const nextServices = exists
       ? data.services.map((existing) =>
@@ -940,32 +966,32 @@ export function AdminPanel() {
       : [service, ...data.services];
 
     if (
-      persist(
+      await persist(
         { ...data, services: nextServices },
-        "Service saved to this browser’s preview.",
+        "Service saved to the database.",
       )
     ) {
       setEditor(null);
     }
   }
 
-  function saveHomeSection(homeSection: AdminHomeSection) {
+  async function saveHomeSection(homeSection: AdminHomeSection) {
     if (
-      persist(
+      await persist(
         {
           ...data,
           homeSections: data.homeSections.map((section) =>
             section.id === homeSection.id ? homeSection : section,
           ),
         },
-        "Homepage section copy saved in this browser’s preview.",
+        "Homepage section saved to the database.",
       )
     ) {
       setEditor(null);
     }
   }
 
-  function deleteCatalogueItem() {
+  async function deleteCatalogueItem() {
     if (!deleteTarget) return;
 
     let nextData: AdminData;
@@ -1001,21 +1027,21 @@ export function AdminPanel() {
           ? "Package"
           : "Service";
     if (
-      persist(
+      await persist(
         nextData,
-        `${label} permanently deleted from this browser’s preview.`,
+        `${label} permanently deleted from the database.`,
       )
     ) {
       setDeleteTarget(null);
     }
   }
 
-  function toggleHomeSection(sectionId: AdminHomeSection["id"]) {
+  async function toggleHomeSection(sectionId: AdminHomeSection["id"]) {
     const homeSection = data.homeSections.find(
       (section) => section.id === sectionId,
     );
     if (!homeSection) return;
-    persist(
+    await persist(
       {
         ...data,
         homeSections: data.homeSections.map((section) =>
@@ -1025,12 +1051,12 @@ export function AdminPanel() {
         ),
       },
       homeSection.active
-        ? "Homepage section hidden in this browser’s preview."
-        : "Homepage section shown in this browser’s preview.",
+        ? "Homepage section hidden and saved to the database."
+        : "Homepage section shown and saved to the database.",
     );
   }
 
-  function moveHomeSection(
+  async function moveHomeSection(
     sectionId: AdminHomeSection["id"],
     direction: -1 | 1,
   ) {
@@ -1056,9 +1082,9 @@ export function AdminPanel() {
       }
       return section;
     });
-    persist(
+    await persist(
       { ...data, homeSections: nextSections },
-      "Homepage section order saved in this browser’s preview.",
+      "Homepage section order saved to the database.",
     );
   }
 
@@ -1080,7 +1106,7 @@ export function AdminPanel() {
     setNotice(null);
   }
 
-  if (hasPreviewSession !== true) {
+  if (hasPreviewSession !== true || dataLoading) {
     return (
       <main
         className={styles.loadingScreen}
@@ -1108,18 +1134,21 @@ export function AdminPanel() {
         <div className={styles.brand}>
           <div className={styles.brandLogo}>
             <Image
-              src="/brand/jrl-logo.png"
-              alt="Janaki Reference Laboratory"
-              width={144}
-              height={42}
+              src="/brand/jrl-mark.png"
+              alt=""
+              width={48}
+              height={48}
               priority
             />
           </div>
-          <span className={styles.brandCaption}>ADMIN WORKSPACE</span>
+          <span className={styles.brandName}>
+            <strong>Janaki Reference</strong>
+            <span>Laboratory</span>
+          </span>
         </div>
 
         <div className={styles.sidebarMode}>
-          <span /> Prototype workspace
+          <span /> Database connected
         </div>
 
         <nav className={styles.sidebarNav} aria-label="Main navigation">
@@ -1155,7 +1184,7 @@ export function AdminPanel() {
             <div className={styles.avatar}>J</div>
             <div>
               <strong>JRL Admin</strong>
-              <span>Preview account</span>
+              <span>Admin account</span>
             </div>
             <span className={styles.userStatus} />
           </div>
@@ -1186,7 +1215,7 @@ export function AdminPanel() {
             <strong>Admin workspace</strong>
           </div>
           <div className={styles.topbarActions}>
-            <span className={styles.previewPill}>Preview mode</span>
+            <span className={styles.previewPill}>Database live</span>
             <div className={styles.topbarUser}>
               <span className={styles.avatarSmall}>J</span>
               <span>Administrator</span>
@@ -1229,13 +1258,13 @@ export function AdminPanel() {
               <Icon name="overview" />
             </span>
             <div>
-              <strong>Prototype workspace · sample data only</strong>
+              <strong>Connected to the JRL database</strong>
               <p>
-                Changes stay in this browser. Public bookings and website
-                content are not connected yet.
+                Admin changes are saved centrally and remain available across
+                browsers and devices.
               </p>
             </div>
-            <span className={styles.bannerTag}>DATABASE LATER</span>
+            <span className={styles.bannerTag}>MYSQL ACTIVE</span>
           </div>
 
           {notice && (
@@ -1289,6 +1318,7 @@ export function AdminPanel() {
               onDelete={(test) =>
                 setDeleteTarget({ kind: "test", id: test.id, name: test.name })
               }
+              onToggleHome={toggleTestOnHome}
             />
           )}
           {section === "packages" && (
@@ -1306,6 +1336,7 @@ export function AdminPanel() {
                   name: healthPackage.name,
                 })
               }
+              onToggleHome={togglePackageOnHome}
             />
           )}
           {section === "services" && (
@@ -1596,6 +1627,12 @@ function RequestsView({
   onStatusChange: (requestId: string, status: RequestStatus) => void;
   onSelectRequest: (requestId: string) => void;
 }) {
+  const [pageSize, setPageSize] = useState(10);
+  const [page, setPage] = useState(1);
+  const [sort, setSort] = useState<{ key: "item" | "customer" | "submittedAt" | "status"; direction: "asc" | "desc" }>({
+    key: "submittedAt",
+    direction: "desc",
+  });
   const statusCounts = statusOptions.reduce<Record<RequestStatus, number>>(
     (counts, status) => {
       counts[status] = requests.filter(
@@ -1605,58 +1642,95 @@ function RequestsView({
     },
     { New: 0, "In progress": 0, Confirmed: 0, Completed: 0, Cancelled: 0 },
   );
+  const sortedRequests = [...requests].sort((first, second) => {
+    const comparison = String(first[sort.key]).localeCompare(String(second[sort.key]), undefined, {
+      numeric: true,
+      sensitivity: "base",
+    });
+    return sort.direction === "asc" ? comparison : -comparison;
+  });
+  const pageCount = Math.max(1, Math.ceil(sortedRequests.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const pageStart = (currentPage - 1) * pageSize;
+  const visibleRequests = sortedRequests.slice(pageStart, pageStart + pageSize);
+  const changeSort = (key: typeof sort.key) => {
+    setPage(1);
+    setSort((current) => ({
+      key,
+      direction: current.key === key && current.direction === "asc" ? "desc" : "asc",
+    }));
+  };
+  const exportRows = () => {
+    const lines = [
+      ["Request ID", "Request", "Type", "Patient", "Phone", "Submitted", "Status"],
+      ...sortedRequests.map((request) => [
+        request.id,
+        request.item,
+        kindLabel(request.kind),
+        request.customer,
+        request.phone,
+        request.submittedAt,
+        request.status,
+      ]),
+    ];
+    const csv = lines.map((line) => line.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(",")).join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "jrl-requests.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
-    <section className={styles.panel}>
+    <section className={`${styles.panel} ${styles.dataPanel}`}>
       <div className={styles.listToolbar}>
-        <div
-          className={styles.filterTabs}
-          aria-label="Filter requests by status"
-        >
-          <button
-            className={selectedStatus === "All" ? styles.filterTabActive : ""}
-            onClick={() => onStatusFilterChange("All")}
-            type="button"
-          >
-            All <span>{requests.length}</span>
-          </button>
-          {statusOptions.slice(0, 3).map((status) => (
+        <div className={styles.tableToolbarLeft}>
+          <label className={styles.entriesControl}>
+            <span>Show</span>
+            <select aria-label="Show entries per page" onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }} value={pageSize}>
+              {[10, 15, 25, 50].map((size) => <option key={size}>{size}</option>)}
+            </select>
+            <span>entries per page</span>
+          </label>
+          <div className={styles.compactFilterPills} aria-label="Filter requests by status">
             <button
-              className={
-                selectedStatus === status ? styles.filterTabActive : ""
-              }
-              key={status}
-              onClick={() => onStatusFilterChange(status)}
+              className={selectedStatus === "All" ? styles.compactFilterActive : ""}
+              onClick={() => { onStatusFilterChange("All"); setPage(1); }}
               type="button"
             >
-              {status} <span>{statusCounts[status]}</span>
+              All
             </button>
-          ))}
+            {statusOptions.map((status) => (
+              <button className={selectedStatus === status ? styles.compactFilterActive : ""} key={status} onClick={() => { onStatusFilterChange(status); setPage(1); }} type="button">
+                {status} ({statusCounts[status]})
+              </button>
+            ))}
+          </div>
         </div>
-        <label className={styles.searchBox}>
-          <Icon name="search" />
-          <span className={styles.srOnly}>Search requests</span>
-          <input
-            onChange={(event) => onQueryChange(event.target.value)}
-            placeholder="Search name or request"
-            value={query}
-          />
-        </label>
+        <div className={styles.tableToolbarActions}>
+          <label className={styles.searchControl}>Search:
+            <span className={styles.searchBox}><Icon name="search" /><input aria-label="Search requests" onChange={(event) => { onQueryChange(event.target.value); setPage(1); }} value={query} /></span>
+          </label>
+          <button className={styles.exportButton} disabled={!requests.length} onClick={exportRows} type="button">Export CSV</button>
+        </div>
       </div>
       <div className={styles.tableScroll}>
         <table className={styles.dataTable}>
           <thead>
             <tr>
-              <th>Request</th>
-              <th>Patient</th>
-              <th>Submitted</th>
-              <th>Status</th>
+              <th>#</th>
+              <th><button className={styles.sortButton} onClick={() => changeSort("item")} type="button">Request <span>⇅</span></button></th>
+              <th><button className={styles.sortButton} onClick={() => changeSort("customer")} type="button">Patient <span>⇅</span></button></th>
+              <th><button className={styles.sortButton} onClick={() => changeSort("submittedAt")} type="button">Submitted <span>⇅</span></button></th>
+              <th><button className={styles.sortButton} onClick={() => changeSort("status")} type="button">Status <span>⇅</span></button></th>
               <th aria-label="Actions" />
             </tr>
           </thead>
           <tbody>
-            {requests.map((request) => (
+            {visibleRequests.map((request, index) => (
               <tr key={request.id}>
+                <td className={styles.rowNumberCell}>{pageStart + index + 1}</td>
                 <td>
                   <strong className={styles.tablePrimary}>
                     {request.item}
@@ -1705,7 +1779,7 @@ function RequestsView({
             ))}
             {!requests.length && (
               <tr>
-                <td className={styles.emptyState} colSpan={5}>
+                <td className={styles.emptyState} colSpan={6}>
                   No requests match these filters.
                 </td>
               </tr>
@@ -1714,13 +1788,12 @@ function RequestsView({
         </table>
       </div>
       <div className={styles.tableFooter}>
-        Showing <strong>{requests.length}</strong> sample{" "}
-        {requests.length === 1 ? "request" : "requests"}
-        {section !== "homeCollection" &&
-        section !== "testBookings" &&
-        section !== "packageBookings"
-          ? ""
-          : ` · ${sectionContent[section].title}`}
+        <span>Showing <strong>{requests.length ? pageStart + 1 : 0} – {Math.min(pageStart + pageSize, requests.length)}</strong> of <strong>{requests.length}</strong> entries</span>
+        <div className={styles.tableControls}>
+          <button disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} type="button">Previous</button>
+          {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => <button className={number === currentPage ? styles.pageButtonActive : ""} key={number} onClick={() => setPage(number)} type="button">{number}</button>)}
+          <button disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)} type="button">Next</button>
+        </div>
       </div>
     </section>
   );
@@ -1732,12 +1805,14 @@ function TestsView({
   onQueryChange,
   onEdit,
   onDelete,
+  onToggleHome,
 }: {
   tests: AdminTest[];
   query: string;
   onQueryChange: (value: string) => void;
   onEdit: (test: AdminTest) => void;
   onDelete: (test: AdminTest) => void;
+  onToggleHome: (testId: string) => void;
 }) {
   const search = query.trim().toLowerCase();
   const filtered = tests.filter((test) =>
@@ -1755,6 +1830,8 @@ function TestsView({
         detail: `${test.code} · ${test.sampleType} · Reports in ${test.time}`,
         category: categoryLabel(test.category),
         price: `Rs. ${test.price}`,
+        showOnHome: test.showOnHome,
+        onToggleHome: () => onToggleHome(test.id),
         onEdit: () => onEdit(test),
         onDelete: () => onDelete(test),
       }))}
@@ -1768,12 +1845,14 @@ function PackagesView({
   onQueryChange,
   onEdit,
   onDelete,
+  onToggleHome,
 }: {
   packages: AdminPackage[];
   query: string;
   onQueryChange: (value: string) => void;
   onEdit: (healthPackage: AdminPackage) => void;
   onDelete: (healthPackage: AdminPackage) => void;
+  onToggleHome: (packageId: string) => void;
 }) {
   const search = query.trim().toLowerCase();
   const filtered = packages.filter((healthPackage) =>
@@ -1795,6 +1874,8 @@ function PackagesView({
         price: healthPackage.discountPrice
           ? `Rs. ${healthPackage.discountPrice} (was Rs. ${healthPackage.price})`
           : `Rs. ${healthPackage.price}`,
+        showOnHome: healthPackage.showOnHome,
+        onToggleHome: () => onToggleHome(healthPackage.id),
         onEdit: () => onEdit(healthPackage),
         onDelete: () => onDelete(healthPackage),
       }))}
@@ -1858,39 +1939,124 @@ function CatalogueTable({
     detail: string;
     category: string;
     price: string;
+    showOnHome?: boolean;
+    onToggleHome?: () => void;
     onEdit: () => void;
     onDelete: () => void;
   }[];
 }) {
+  const [pageSize, setPageSize] = useState(10);
+  const [page, setPage] = useState(1);
+  const [category, setCategory] = useState("All");
+  const [homeVisibility, setHomeVisibility] = useState("All");
+  const [sort, setSort] = useState<{ key: "name" | "category" | "price"; direction: "asc" | "desc" }>({ key: "name", direction: "asc" });
+  const categories = ["All", ...Array.from(new Set(rows.map((row) => row.category)))];
+  const supportsHomepage = rows.some((row) => row.showOnHome !== undefined);
+  const homepageShowingCount = rows.filter((row) => row.showOnHome).length;
+  const homepageHiddenCount = rows.filter(
+    (row) => row.showOnHome === false,
+  ).length;
+  const categoryRows = category === "All" ? rows : rows.filter((row) => row.category === category);
+  const filteredRows = !supportsHomepage || homeVisibility === "All"
+    ? categoryRows
+    : categoryRows.filter((row) =>
+        homeVisibility === "Showing" ? row.showOnHome : !row.showOnHome,
+      );
+  const sortedRows = [...filteredRows].sort((first, second) => {
+    const comparison = String(first[sort.key]).localeCompare(String(second[sort.key]), undefined, { numeric: true, sensitivity: "base" });
+    return sort.direction === "asc" ? comparison : -comparison;
+  });
+  const pageCount = Math.max(1, Math.ceil(sortedRows.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const pageStart = (currentPage - 1) * pageSize;
+  const visibleRows = sortedRows.slice(pageStart, pageStart + pageSize);
+  const changeSort = (key: typeof sort.key) => {
+    setPage(1);
+    setSort((current) => ({ key, direction: current.key === key && current.direction === "asc" ? "desc" : "asc" }));
+  };
+  const exportRows = () => {
+    const lines = [["Name", "Details", "Category", valueLabel], ...sortedRows.map((row) => [row.name, row.detail, row.category, row.price])];
+    const csv = lines.map((line) => line.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(",")).join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `jrl-${countLabel}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
   return (
-    <section className={styles.panel}>
+    <section className={`${styles.panel} ${styles.dataPanel}`}>
       <div className={styles.catalogueToolbar}>
-        <p>
-          <strong>{rows.length}</strong> {countLabel} in this preview
-        </p>
-        <label className={styles.searchBox}>
-          <Icon name="search" />
-          <span className={styles.srOnly}>Search {countLabel}</span>
-          <input
-            onChange={(event) => onQueryChange(event.target.value)}
-            placeholder={`Search ${countLabel}`}
-            value={query}
-          />
-        </label>
+        <div className={styles.tableToolbarLeft}>
+          <label className={styles.entriesControl}>
+            <span>Show</span>
+            <select aria-label="Show entries per page" onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }} value={pageSize}>
+              {[10, 15, 25, 50].map((size) => <option key={size}>{size}</option>)}
+            </select>
+            <span>entries per page</span>
+          </label>
+          {supportsHomepage && (
+            <label className={`${styles.inlineFilter} ${styles.homepageFilter}`}>
+              <span>Homepage:</span>
+              <select
+                aria-label={`Filter ${countLabel} by homepage visibility`}
+                onChange={(event) => {
+                  setHomeVisibility(event.target.value);
+                  setPage(1);
+                }}
+                value={homeVisibility}
+              >
+                <option value="All">All ({rows.length})</option>
+                <option value="Showing">
+                  Showing ({homepageShowingCount})
+                </option>
+                <option value="Hidden">
+                  Hidden ({homepageHiddenCount})
+                </option>
+              </select>
+            </label>
+          )}
+          <label className={styles.inlineFilter}>
+            <span>Category:</span>
+            <select
+              aria-label={`Filter ${countLabel} by category`}
+              onChange={(event) => {
+                setCategory(event.target.value);
+                setPage(1);
+              }}
+              value={category}
+            >
+              {categories.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className={styles.tableToolbarActions}>
+          <label className={styles.searchControl}>Search:
+            <span className={styles.searchBox}><Icon name="search" /><input aria-label={`Search ${countLabel}`} onChange={(event) => { onQueryChange(event.target.value); setPage(1); }} value={query} /></span>
+          </label>
+          <button className={styles.exportButton} disabled={!sortedRows.length} onClick={exportRows} type="button">Export CSV</button>
+        </div>
       </div>
       <div className={styles.tableScroll}>
         <table className={`${styles.dataTable} ${styles.catalogueTable}`}>
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Category</th>
-              <th>{valueLabel}</th>
+              <th>#</th>
+              <th><button className={styles.sortButton} onClick={() => changeSort("name")} type="button">Name <span>⇅</span></button></th>
+              <th><button className={styles.sortButton} onClick={() => changeSort("category")} type="button">Category <span>⇅</span></button></th>
+              <th><button className={styles.sortButton} onClick={() => changeSort("price")} type="button">{valueLabel} <span>⇅</span></button></th>
+              {supportsHomepage && <th>Show on homepage</th>}
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
+            {visibleRows.map((row, index) => (
               <tr key={row.id}>
+                <td className={styles.rowNumberCell}>{pageStart + index + 1}</td>
                 <td>
                   <strong className={styles.tablePrimary}>{row.name}</strong>
                   <span className={styles.tableSecondary}>{row.detail}</span>
@@ -1901,6 +2067,19 @@ function CatalogueTable({
                 <td>
                   <span className={styles.priceText}>{row.price}</span>
                 </td>
+                {supportsHomepage && (
+                  <td>
+                    <label className={styles.homeVisibilityCheck}>
+                      <input
+                        aria-label={`Show ${row.name} on homepage`}
+                        checked={Boolean(row.showOnHome)}
+                        onChange={row.onToggleHome}
+                        type="checkbox"
+                      />
+                      <span>{row.showOnHome ? "Showing" : "Hidden"}</span>
+                    </label>
+                  </td>
+                )}
                 <td>
                   <div className={styles.rowActions}>
                     <button
@@ -1924,9 +2103,9 @@ function CatalogueTable({
                 </td>
               </tr>
             ))}
-            {!rows.length && (
+            {!sortedRows.length && (
               <tr>
-                <td className={styles.emptyState} colSpan={4}>
+                <td className={styles.emptyState} colSpan={supportsHomepage ? 6 : 5}>
                   No {countLabel} match this search.
                 </td>
               </tr>
@@ -1935,7 +2114,12 @@ function CatalogueTable({
         </table>
       </div>
       <div className={styles.tableFooter}>
-        Preview changes are stored only in this browser.
+        <span>Showing <strong>{sortedRows.length ? pageStart + 1 : 0} – {Math.min(pageStart + pageSize, sortedRows.length)}</strong> of <strong>{sortedRows.length}</strong> entries</span>
+        <div className={styles.tableControls}>
+          <button disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} type="button">Previous</button>
+          {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => <button className={number === currentPage ? styles.pageButtonActive : ""} key={number} onClick={() => setPage(number)} type="button">{number}</button>)}
+          <button disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)} type="button">Next</button>
+        </div>
       </div>
     </section>
   );
@@ -1962,7 +2146,7 @@ function HomePageSectionsView({
         <div>
           <h2>Homepage section settings</h2>
           <p>
-            Changes here are a saved preview, not published website content.
+            Changes here are saved in the JRL database.
           </p>
         </div>
       </div>
@@ -2022,7 +2206,7 @@ function HomePageSectionsView({
         )}
       </div>
       <div className={styles.tableFooter}>
-        Homepage section changes are stored only in this browser preview.
+        Homepage section changes are stored in the JRL database.
       </div>
     </section>
   );
@@ -2053,7 +2237,7 @@ function DeleteConfirmation({
       >
         <header className={styles.dialogHeader}>
           <div>
-            <span className={styles.eyebrow}>Permanent preview change</span>
+            <span className={styles.eyebrow}>Permanent database change</span>
             <h2 id="delete-confirmation-title">Delete {target.name}?</h2>
           </div>
           <button
@@ -2067,10 +2251,10 @@ function DeleteConfirmation({
         </header>
         <div className={styles.confirmationCopy}>
           <p>
-            This will permanently remove this {target.kind} from the saved
-            browser preview. This cannot be undone.
+            This will permanently remove this {target.kind} from the database.
+            This cannot be undone.
           </p>
-          <p>The public website is not connected and will not be changed.</p>
+          <p>This change will be visible to every admin using this database.</p>
         </div>
         <footer className={styles.dialogFooter}>
           <button
@@ -2214,3 +2398,4 @@ function RequestDialog({
     </div>
   );
 }
+

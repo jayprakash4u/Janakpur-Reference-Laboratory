@@ -5,11 +5,11 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 const screeningAreas = [
-  { title: "Blood Count", description: "Complete blood count", image: "/images/screening/blood-count.png" },
-  { title: "Diabetes", description: "Blood sugar monitoring", image: "/images/screening/diabetes.png" },
-  { title: "Heart", description: "Heart health tests", image: "/images/screening/heart.png" },
-  { title: "Thyroid", description: "Thyroid function tests", image: "/images/screening/thyroid.png" },
-  { title: "Kidney", description: "Kidney function tests", image: "/images/screening/kidney.png" },
+  { title: "Blood Count", description: "Complete blood count", image: "/images/screening/blood-count.jpg" },
+  { title: "Diabetes", description: "Blood sugar monitoring", image: "/images/screening/diabetes.jpg" },
+  { title: "Heart", description: "Heart health tests", image: "/images/screening/heart.jpg" },
+  { title: "Thyroid", description: "Thyroid function tests", image: "/images/screening/thyroid.jpg" },
+  { title: "Kidney", description: "Kidney function tests", image: "/images/screening/kidney.jpg" },
 ] as const;
 
 export function LifestyleScreening() {
@@ -65,9 +65,9 @@ export function LifestyleScreening() {
                   <Image
                     src={area.image}
                     alt=""
-                    width={600}
-                    height={440}
-                    sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 20vw"
+                    width={488}
+                    height={488}
+                    sizes="112px"
                   />
                 </span>
                 <span className="lifestyle-screening-card-title">{area.title}</span>

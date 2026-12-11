@@ -81,7 +81,7 @@
   align-items: center;
   gap: 10px;
   color: rgb(255 255 255 / 48%);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -105,7 +105,7 @@
   gap: 9px;
   margin-bottom: 10px;
   color: #b9d9f5;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -136,7 +136,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -177,7 +177,7 @@
   align-items: center;
   gap: 8px;
   color: #526173;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .entriesToolbar select {
@@ -226,7 +226,7 @@
   border: 0;
   outline: 0;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .searchField input::placeholder {
@@ -268,7 +268,7 @@
   background: transparent;
   border: 0;
   cursor: pointer;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -289,7 +289,7 @@
   border: 0;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 14px;
   text-align: left;
   transition: color 150ms ease, background 150ms ease;
 }
@@ -331,7 +331,7 @@
   justify-content: space-between;
   margin: 0 4px 13px;
   color: #8492a1;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -402,7 +402,7 @@
 
 .serviceLabel {
   color: #0755a6;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -420,7 +420,7 @@
 .serviceContent > p {
   margin: 0;
   color: #526173;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -429,7 +429,7 @@
   padding-top: 9px;
   color: #68788a;
   border-top: 1px solid #e8edf2;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .cardLink {
@@ -440,7 +440,7 @@
   margin-top: auto;
   padding-top: 17px;
   color: #0755a6;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -469,7 +469,7 @@
   border: 1px solid #dce5ed;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -504,7 +504,7 @@
 .emptyState p {
   margin: 8px 0 18px;
   color: #526173;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .emptyState button {
@@ -514,7 +514,7 @@
   background: #0755a6;
   border: 0;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -542,7 +542,7 @@
 
 .supportEyebrow {
   color: #b9d8f3;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .supportPanel strong {
@@ -552,7 +552,7 @@
 .supportPanel p {
   margin: 0;
   color: #d5e7f7;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .supportAction {
@@ -565,7 +565,7 @@
   padding: 0 15px;
   color: #fff;
   background: #d80d18;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   transition: background 160ms ease;
 }
@@ -749,7 +749,7 @@
     color: #0755a6;
     background: #eef6ff;
     border-radius: 99px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .filterOverlay {
@@ -832,7 +832,7 @@
     flex: none;
     padding: 0 8px;
     border: 0;
-    font-size: 13px;
+    font-size: 14px;
     white-space: normal;
   }
 
@@ -865,7 +865,7 @@
   }
 
   .serviceContent > p {
-    font-size: 12px;
+    font-size: 16px;
     line-height: 1.5;
   }
 

@@ -8,6 +8,24 @@ export async function POST(request: Request) {
   const form = await request.formData();
   const name = field(form, "name");
   const phone = field(form, "phone");
+
+  if (field(form, "requestType")) {
+    const requestType = field(form, "requestType");
+    if (!name || !phone || !requestType) {
+      return new Response("Please complete your name, phone number, and request type.", { status: 400 });
+    }
+
+    const message = [
+      "Hello JRL, I would like to request an appointment.", "",
+      `Request: ${requestType}`,
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Email: ${field(form, "email") || "Not provided"}`,
+    ].join("\n");
+
+    return Response.redirect(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, 303);
+  }
+
   const age = field(form, "age");
   const gender = field(form, "gender");
   const city = field(form, "city");

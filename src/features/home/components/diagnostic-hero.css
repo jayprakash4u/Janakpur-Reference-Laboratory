@@ -42,8 +42,8 @@
   width: fit-content;
   margin-bottom: 19px;
   color: #d9ebff;
-  font-family: "Noto Sans Devanagari Variable", system-ui, sans-serif;
-  font-size: 10px;
+  font-family: "Comic Neue", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .08em;
   line-height: 1.5;
@@ -60,7 +60,7 @@
 .hero-copy h1 {
   max-width: 650px;
   margin: 0;
-  font-family: "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  font-family: "Comic Neue", "Noto Sans Devanagari Variable", system-ui, sans-serif;
   font-size: clamp(38px, 4.1vw, 60px);
   font-weight: 700;
   letter-spacing: -.04em;
@@ -79,8 +79,8 @@
   max-width: 540px;
   margin: 20px 0 0;
   color: #dceafb;
-  font-family: "Noto Sans Devanagari Variable", system-ui, sans-serif;
-  font-size: 15px;
+  font-family: "Comic Neue", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  font-size: 16px;
   line-height: 1.65;
 }
 
@@ -102,8 +102,8 @@
   padding: 0 17px;
   border: 1px solid transparent;
   border-radius: 0;
-  font-family: "Noto Sans Devanagari Variable", system-ui, sans-serif;
-  font-size: 12px;
+  font-family: "Comic Neue", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  font-size: 14px;
   font-weight: 700;
   transition: background 160ms ease, border-color 160ms ease;
 }
@@ -217,14 +217,14 @@
 
 .hero-quality-card small {
   color: #526173;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .hero-quality-card strong {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .hero-action-dock {
@@ -291,7 +291,7 @@
 
 .hero-action-copy small {
   color: #758393;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -304,7 +304,7 @@
 
 .hero-action-copy > span {
   color: #526173;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -332,7 +332,7 @@
   padding: 0 18px;
   color: #526173;
   border-right: 1px solid #dce3ea;
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -342,7 +342,7 @@
 
 .hero-trust-rail strong {
   color: #063b73;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .045em;
   text-transform: uppercase;
 }
@@ -381,6 +381,22 @@
 
   .hero-visual {
     min-height: 450px;
+  }
+
+  .hero-action-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-action:nth-child(2) {
+    border-right: 0;
+  }
+
+  .hero-action:nth-child(-n + 2) {
+    border-bottom: 1px solid #e6ebf0;
+  }
+
+  .hero-action:nth-child(3) {
+    border-right: 1px solid #e6ebf0;
   }
 
 }
@@ -443,7 +459,7 @@
 
   .hero-kicker {
     margin-bottom: 15px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .hero-copy h1 {
@@ -452,7 +468,7 @@
 
   .hero-slide-content > p {
     margin-top: 16px;
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .hero-ctas {
@@ -492,11 +508,11 @@
   }
 
   .hero-quality-card small {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .hero-quality-card strong {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .hero-action {
@@ -541,11 +557,11 @@
   }
 
   .hero-action-copy small {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .hero-action-copy strong {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .hero-action-copy > span,
@@ -560,11 +576,11 @@
 
   .hero-trust-rail > span {
     padding-inline: 8px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .hero-trust-rail strong {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 

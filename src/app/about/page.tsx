@@ -32,13 +32,6 @@ const reasons = [
   },
 ] as const;
 
-const teamMembers = [
-  { name: "Demo Member 01", role: "Laboratory Services" },
-  { name: "Demo Member 02", role: "Quality & Operations" },
-  { name: "Demo Member 03", role: "Home Collection" },
-  { name: "Demo Member 04", role: "Patient Support" },
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -156,29 +149,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className={styles.team} aria-labelledby="team-title">
-          <div className={styles.teamInner}>
-            <header className={styles.teamHeader}>
-              <div>
-                <span className={styles.eyebrow}>Our team</span>
-                <h2 id="team-title">The people behind your care.</h2>
-              </div>
-            </header>
-
-            <div className={styles.teamGrid}>
-              {teamMembers.map((member) => (
-                <article className={styles.teamCard} key={member.name}>
-                  <div className={styles.teamPortrait} aria-hidden="true">
-                  </div>
-                  <div className={styles.teamCopy}>
-                    <h3>{member.name}</h3>
-                    <p>{member.role}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
       <SiteFooter />
     </>
