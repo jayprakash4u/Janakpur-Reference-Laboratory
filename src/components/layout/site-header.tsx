@@ -28,9 +28,21 @@ export function SiteHeader() {
   const menuId = useId();
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", closeOnEscape);
+    };
   }, [menuOpen]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   return (
     <header className="site-header">
@@ -106,7 +118,18 @@ export function SiteHeader() {
       </div>
 
       <div className="mobile-menu" id={menuId} data-open={menuOpen || undefined} aria-hidden={!menuOpen}>
-        <nav className="mobile-nav site-container" aria-label="Mobile navigation">
+        <button className="mobile-menu-backdrop" type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />
+        <section className="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Website navigation">
+          <header className="mobile-menu-header">
+            <span className="mobile-menu-brand">
+              <Image src="/brand/jrl-mark.png" alt="" width={42} height={42} />
+              <span><strong>Janaki Reference</strong><small>Laboratory</small></span>
+            </span>
+            <button className="mobile-menu-close" type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)}>
+              <Icon name="x" />
+            </button>
+          </header>
+          <nav className="mobile-nav" aria-label="Mobile navigation">
           <form className="mobile-search" action="/tests" role="search">
             <Icon name="search" />
             <label htmlFor="mobile-test-search" className="sr-only">Search tests by name or code</label>
@@ -132,7 +155,8 @@ export function SiteHeader() {
             </div>
             <div className="mobile-actions"><Link href="/contact" className="button button-secondary">Report assistance</Link><Link href="/tests" className="button button-primary">Book a test</Link></div>
           </aside>
-        </nav>
+          </nav>
+        </section>
       </div>
     </header>
   );
